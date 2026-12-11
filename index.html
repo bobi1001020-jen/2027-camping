@@ -479,6 +479,151 @@
       border-color: rgba(47, 107, 79, 0.32);
     }
 
+    /* Dinner Menu Board Card */
+    .tl-anchor {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1.5px dashed #C85A32;
+      padding-bottom: 1px;
+    }
+
+    .tl-anchor:hover {
+      color: #9E3E1C;
+    }
+
+    .menu-card {
+      background: #FFF9F4;
+      border: 2px solid #E5B9A4;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 16px rgba(158, 65, 42, 0.08);
+      scroll-margin-top: 16px;
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .menu-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .menu-tag {
+      background: #9E412A;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .menu-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #6E2B20;
+      letter-spacing: 0.03em;
+    }
+
+    .menu-intro {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #6B2E1E;
+      margin-bottom: 16px;
+      border-left: 4px solid #9E412A;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .family-menu-card {
+      background: #FFFFFF;
+      border: 1px solid #EBD7C7;
+      border-radius: 15px;
+      padding: 15px 18px;
+      box-shadow: 0 2px 8px rgba(110, 43, 32, 0.04);
+    }
+
+    .family-menu-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #F5EAE0;
+    }
+
+    .family-menu-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #9E412A;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .family-menu-name {
+      font-size: 18.5px;
+      font-weight: 900;
+      color: #5C241A;
+      letter-spacing: 0.02em;
+    }
+
+    .dish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dish-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .dish-star {
+      color: #D99B38;
+      font-size: 14px;
+      line-height: 1.65;
+      flex-shrink: 0;
+    }
+
+    .menu-tip {
+      background: #FCECE4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #6E2B20;
+      border: 1px solid rgba(158, 65, 42, 0.28);
+    }
+
     /* Checklist Card */
     .checklist-card {
       background: var(--sage-bg);
@@ -665,10 +810,12 @@
       }
 
       .game-card,
+      .menu-card,
       .checklist-card {
         padding: 18px 16px;
       }
 
+      .menu-grid,
       .check-grid {
         grid-template-columns: 1fr;
       }
@@ -761,7 +908,7 @@
             <div class="tl-row">
               <span class="time-pill time-pill--terracotta">18:30 - 19:50</span>
               <div class="tl-content">
-                <div class="tl-title">共食晚餐開動</div>
+                <div class="tl-title"><a class="tl-anchor" href="#dinner-menu">共食晚餐開動（菜單見下方）</a></div>
               </div>
             </div>
             <div class="tl-row">
@@ -995,6 +1142,136 @@
 
       <div class="game-tip">
         ※ 貼心提醒：尋寶時請提醒孩子不奔跑推擠、不翻動他家帳篷內部與私人物品；所有小白人結束後務必依爸媽留存的照片全數收回喔！
+      </div>
+    </section>
+
+    <!-- Feature Section: 01/01 Potluck Dinner Menu -->
+    <section id="dinner-menu" class="menu-card">
+      <div class="menu-header">
+        <div class="menu-title-wrap">
+          <span class="menu-tag">01/01 18:30 開動</span>
+          <h2 class="menu-title">共食晚餐菜單（10 家私房辦桌）</h2>
+        </div>
+      </div>
+
+      <div class="menu-intro">
+        十家聯手端出 20 道拿手好菜！預計每家 2 道菜，份量請抓約 2–3 人份量即可喔～
+      </div>
+
+      <div class="menu-grid">
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">01</span>
+            <h3 class="family-menu-name">榛溱家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>山林里的秘密醬料豬豬</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>營火旁的義大利營養麵條</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">02</span>
+            <h3 class="family-menu-name">Mindy家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>桂花燒雞腳雞翅</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>皮薄滑嫩餛飩湯</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">03</span>
+            <h3 class="family-menu-name">冠麟家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>烈焰狂龍究極黃金炒飯</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>皇冠御品翠玉森林青花椰</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">04</span>
+            <h3 class="family-menu-name">Alice家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>翡翠櫛瓜佐鮮蝦慕斯</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>韓式辛香嫩肉佐熟成泡菜</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">05</span>
+            <h3 class="family-menu-name">小郭家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>焗霸天下・牽絲無敵紅醬麵</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>脆皮餃笑年郎</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">06</span>
+            <h3 class="family-menu-name">Eva家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>養樂多滷肉</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>奶油蒜香蝦仁蛋</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">07</span>
+            <h3 class="family-menu-name">Jean家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>麻辣魚蛋</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>剝皮辣椒雞湯</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">08</span>
+            <h3 class="family-menu-name">Jean小叔家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>培根捲捲綠金條</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>日式照燒焦香雞腿串</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">09</span>
+            <h3 class="family-menu-name">Crystal家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>非你莫薯（鹽昆布奶油煎薯）</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>蟹蟹有你（韓式蟹味芙蓉煎餅）</span></div>
+          </div>
+        </article>
+
+        <article class="family-menu-card">
+          <div class="family-menu-head">
+            <span class="family-menu-num">10</span>
+            <h3 class="family-menu-name">Bella家</h3>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row"><span class="dish-star">✦</span><span>香煎雞蛋豆腐</span></div>
+            <div class="dish-row"><span class="dish-star">✦</span><span>蔥油餅</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-tip">
+        ※ 共食份量提醒：目前共 10 家共食，預計每家準備 2 道菜、份量請抓約 2–3 人份量，讓大家每一道都能品嚐到又不浪費！
       </div>
     </section>
 
