@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 跨年親子露營｜12/31 夜衝登記表</title>
-  <meta name="description" content="12/31（四）跨年露營夜衝登記與即時名單統計，支援 10 家快選與手機快速填寫。" />
+  <meta name="description" content="12/31（四）跨年露營夜衝登記與即時名單統計，支援 14 家快選與手機快速填寫。" />
   <meta property="og:title" content="2027 跨年親子露營｜12/31 夜衝登記表" />
   <meta property="og:description" content="小怪獸放風所 12/31 夜衝登記表：快選家庭、抵達時段、帳數人數統計，一鍵複製貼回 LINE 群組。" />
   <meta property="og:type" content="website" />
@@ -944,8 +944,8 @@
       </div>
       <div class="kpi-card kpi-card--amber">
         <div class="kpi-label">已回覆進度</div>
-        <div class="kpi-value" id="kpiProgress">0 / 10 家</div>
-        <div class="kpi-sub" id="kpiProgressSub">預設 10 家待回覆 10 家</div>
+        <div class="kpi-value" id="kpiProgress">0 / 14 家</div>
+        <div class="kpi-sub" id="kpiProgressSub">預設 14 家待回覆 14 家</div>
       </div>
     </section>
 
@@ -1113,7 +1113,8 @@
 
     const DEFAULT_FAMILIES = [
       "榛溱家", "mindy家", "冠麟家", "Alice家", "小郭家",
-      "Eva家", "Jean家", "Jean小叔家", "Crystal家", "Bella家"
+      "Eva家", "Jean家", "Jean小叔家", "Crystal家", "Bella家",
+      "蕾蕾家", "惠文家", "怡君家", "煜恩家"
     ];
 
     const ARRIVAL_TIMES = [
@@ -1441,9 +1442,11 @@
       document.getElementById("kpiTentsCars").textContent = `${tents} 帳 / ${cars} 車`;
       document.getElementById("kpiPeople").textContent = `${adults} 大 ${kids} 小`;
       document.getElementById("kpiPeopleTotal").textContent = `合計 ${adults + kids} 人`;
-      document.getElementById("kpiProgress").textContent = `${state.records.length} / 10 家`;
+      document.getElementById("kpiProgress").textContent = `${state.records.length} / ${DEFAULT_FAMILIES.length} 家`;
       document.getElementById("kpiProgressSub").textContent =
-        pendingCount === 0 ? "預設 10 家已全數回覆 🎉" : `預設 10 家待回覆 ${pendingCount} 家`;
+        pendingCount === 0
+          ? `預設 ${DEFAULT_FAMILIES.length} 家已全數回覆 🎉`
+          : `預設 ${DEFAULT_FAMILIES.length} 家待回覆 ${pendingCount} 家`;
     }
 
     function renderRoster() {
@@ -1510,7 +1513,7 @@
       const pendingTitle = document.getElementById("pendingTitle");
 
       if (pending.length === 0) {
-        pendingTitle.textContent = "🎉 預設 10 家都已經完成回覆囉！";
+        pendingTitle.textContent = `🎉 預設 ${DEFAULT_FAMILIES.length} 家都已經完成回覆囉！`;
         pendingChips.innerHTML = "";
       } else {
         pendingBox.style.display = "block";
