@@ -857,6 +857,160 @@
       margin-top: 6px;
     }
 
+    /* Camp Guide Card */
+    .camp-guide-card {
+      background: #FFFDF8;
+      border: 1.5px solid #D9CEB8;
+      border-radius: 20px;
+      padding: 20px 24px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(45, 90, 67, 0.06);
+    }
+
+    .camp-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #EAE2D3;
+    }
+
+    .camp-guide-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #214031;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .camp-address-bar {
+      background: var(--forest-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .camp-address-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1B4631;
+    }
+
+    .map-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #FFFFFF;
+      transition: background-color 0.15s ease;
+    }
+
+    .map-btn:hover {
+      background: #23533D;
+    }
+
+    .map-btn--alt {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid #BFCBE0;
+    }
+
+    .map-btn--alt:hover {
+      background: var(--navy-soft);
+    }
+
+    .camp-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .camp-info-box {
+      background: #FAF6EE;
+      border: 1px solid #E6DEC9;
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .camp-info-box--route {
+      background: #F4F7FB;
+      border-color: #CFDCEE;
+    }
+
+    .camp-info-box--checkin {
+      background: #FFF8EC;
+      border-color: #EAD2A4;
+    }
+
+    .camp-info-box--supply {
+      background: #F3F8F4;
+      border-color: #C7DEC9;
+    }
+
+    .camp-info-label {
+      font-size: 15px;
+      font-weight: 900;
+      color: #213029;
+      margin-bottom: 2px;
+    }
+
+    .camp-info-list {
+      font-size: 14px;
+      color: #3B423D;
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .camp-warn-bar {
+      margin-top: 12px;
+      background: #FDF0EC;
+      border: 1px solid #E7B2A1;
+      color: #8B2E16;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @media (max-width: 760px) {
+      .camp-guide-card {
+        padding: 16px 15px 18px;
+      }
+
+      .camp-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 760px) {
       .page-wrap {
         padding: 16px 14px 36px;
@@ -915,7 +1069,7 @@
       <h1 class="hero-title">12/31 露營夜衝登記表</h1>
       <p class="hero-sub">請各家選擇是否夜衝與預計抵達時間，方便大家統計營位進場與跨年倒數暖身！</p>
       <div class="hero-notice">
-        🌙 <strong>夜衝貼心提醒</strong>：夜衝開放進場時間與夜衝費用依營區／LINE 群組公告為準；若行程有異動，只要選取同一家庭重新送出即可自動更新，不會重複計算喔！
+        🌙 <strong>夜衝進場規定</strong>：晚上 <strong>17:00～22:00</strong> 可入營（17:00 前到場以整日收費計算），請於 <strong>23:00 前</strong>搭營完成，避免打擾已就寢露友；同家庭重新送出即可自動更新，不會重複計算喔！
       </div>
     </header>
 
@@ -946,6 +1100,54 @@
         <div class="kpi-label">已回覆進度</div>
         <div class="kpi-value" id="kpiProgress">0 / 14 家</div>
         <div class="kpi-sub" id="kpiProgressSub">預設 14 家待回覆 14 家</div>
+      </div>
+    </section>
+
+    <!-- Camp Location, Route, Check-in & Supplies -->
+    <section class="camp-guide-card" id="campInfoCard" aria-label="營區交通導航與夜衝須知">
+      <div class="camp-guide-head">
+        <div class="camp-guide-title">🌲 營區交通導航・夜衝須知・周邊補給</div>
+      </div>
+
+      <div class="camp-address-bar">
+        <div class="camp-address-text">📍 露營區地址：屏東縣牡丹鄉東源村東源路137號</div>
+        <div class="map-btn-row">
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E7%89%A1%E4%B8%B9%E9%84%89%E6%9D%B1%E6%BA%90%E6%9D%91%E6%9D%B1%E6%BA%90%E8%B7%AF137%E8%99%9F" target="_blank" rel="noopener noreferrer">🗺️ 導航營區地址</a>
+          <a class="map-btn map-btn--alt" href="https://www.google.com/maps/search/?api=1&query=%E8%BB%8A%E5%9F%8E%E8%90%8A%E7%88%BE%E5%AF%8C+%E7%A6%8F%E8%88%88%E5%BA%97" target="_blank" rel="noopener noreferrer">🚗 先導航車城萊爾富（福興店）</a>
+        </div>
+      </div>
+
+      <div class="camp-info-grid">
+        <div class="camp-info-box camp-info-box--route">
+          <div class="camp-info-label">📌 兩條進場路線建議</div>
+          <div class="camp-info-list">
+            <div>・<strong>先導航「車城萊爾富（福興店）」再導航營區</strong>：從四重溪上來（<strong>路比較好開，推薦！</strong>）</div>
+            <div>・<strong>直接導航營區地址</strong>：從台東線開來（山路較為崎嶇）</div>
+          </div>
+        </div>
+
+        <div class="camp-info-box camp-info-box--checkin">
+          <div class="camp-info-label">🌙 夜衝進場＆搭營時間</div>
+          <div class="camp-info-list">
+            <div>・夜衝進場時間：晚上 <strong>17:00～22:00</strong> 可入營</div>
+            <div>・<strong>17:00 前到場</strong>：以整日收費計算</div>
+            <div>・請於 <strong>23:00 前搭營完成</strong>，避免打擾已就寢露友</div>
+          </div>
+        </div>
+
+        <div class="camp-info-box camp-info-box--supply">
+          <div class="camp-info-label">🛒 周邊＆營區補給</div>
+          <div class="camp-info-list">
+            <div>・<strong>東源部落</strong>：裡面有一些小雜貨店</div>
+            <div>・<strong>石門村（距營區約 20 分鐘）</strong>：有 7-11、萊爾富、營業到 <strong>19:00</strong> 的農會生鮮超市</div>
+            <div>・<strong>營本部</strong>：有賣一些飲品、泡麵</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="camp-warn-bar">
+        <span>⚠️</span>
+        <span>兩條路線都有一段路沒有路燈，晚上夜衝請務必放慢車速、小心駕駛！</span>
       </div>
     </section>
 
@@ -1122,7 +1324,7 @@
       "18:00 - 19:00",
       "19:00 - 20:00",
       "20:00 - 21:00",
-      "21:00 以後",
+      "21:00 - 22:00",
       "時間未定"
     ];
 
