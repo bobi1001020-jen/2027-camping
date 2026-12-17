@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>第二屆耶誕露營｜12/24 夜衝登記表</title>
-  <meta name="description" content="12/24（四）第二屆耶誕露營平安夜夜衝登記與即時名單統計，支援 14 家快選與自填家庭，手機快速填寫。" />
+  <meta name="description" content="12/24（四）第二屆耶誕露營平安夜夜衝登記與即時名單統計，支援自由填寫家庭名稱與手機快速回報。" />
   <meta property="og:title" content="第二屆耶誕露營｜12/24 夜衝登記表" />
-  <meta property="og:description" content="小怪獸放風所 12/24 平安夜夜衝登記表：快選或自填家庭、抵達時段、帳數人數即時統計，一鍵複製貼回 LINE 群組。" />
+  <meta property="og:description" content="小怪獸放風所 12/24 平安夜夜衝登記表：自填家庭名稱、抵達時段、帳數人數即時統計，一鍵複製貼回 LINE 群組。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bobi1001020-jen.github.io/2027-camping/xmas-night.html" />
   <meta property="og:image" content="https://bobi1001020-jen.github.io/2027-camping/assets/camping_banner.jpg" />
@@ -947,7 +947,7 @@
       <div class="kpi-card kpi-card--amber">
         <div class="kpi-label">已回覆家數</div>
         <div class="kpi-value" id="kpiProgress">0 家</div>
-        <div class="kpi-sub" id="kpiProgressSub">含快選＆自填家庭</div>
+        <div class="kpi-sub" id="kpiProgressSub">尚無家庭登記</div>
       </div>
     </section>
 
@@ -962,19 +962,17 @@
         <!-- Step 1: Family Name -->
         <div class="field-block">
           <div class="field-title">
-            <span>1. 選擇或輸入家庭名稱</span>
-            <span class="field-hint">不在名單內可點「＋ 其他家庭（自填）」；綠點代表已登記</span>
+            <span>1. 輸入家庭名稱</span>
+            <span class="field-hint">若需修改，輸入相同家庭名稱或點下方名單「修改」即可自動更新</span>
           </div>
-          <div class="pill-grid" id="familyPills"></div>
-          <div class="custom-family-wrap" id="customFamilyWrap">
-            <input
-              type="text"
-              class="text-input"
-              id="customFamilyInput"
-              maxlength="30"
-              placeholder="請輸入家庭名稱（例如：小美家）"
-            />
-          </div>
+          <input
+            type="text"
+            class="text-input"
+            id="familyNameInput"
+            maxlength="30"
+            autocomplete="off"
+            placeholder="請輸入家庭名稱（例如：小美家、王家）"
+          />
           <div class="prefill-banner" id="prefillBanner"></div>
         </div>
 
@@ -1092,11 +1090,6 @@
       </div>
 
       <div class="roster-list" id="rosterList"></div>
-
-      <div class="pending-box" id="pendingBox">
-        <div class="pending-title" id="pendingTitle">⏳ 尚未登記快選家庭（點擊名稱即可快速幫填）：</div>
-        <div class="pending-chips" id="pendingChips"></div>
-      </div>
     </section>
 
     <footer class="footer">
@@ -1108,12 +1101,6 @@
 
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxNB13LXK2WvFq9P8GRdm-oZI630Mm4AHn7eQVFLqTOys0r_2XwmYTbMkhwW7YAoMDH/exec";
-
-    const DEFAULT_FAMILIES = [
-      "榛溱家", "mindy家", "冠麟家", "Alice家", "小郭家",
-      "Eva家", "Jean家", "Jean小叔家", "Crystal家", "Bella家",
-      "蕾蕾家", "惠文家", "怡君家", "煜恩家"
-    ];
 
     const ARRIVAL_TIMES = [
       "17:00 - 18:00",
@@ -1141,8 +1128,6 @@
 
     const state = {
       records: [],
-      selectedFamily: "",
-      isCustomFamily: false,
       status: "night",
       arrivalTime: "18:00 - 19:00",
       counts: { tents: 1, cars: 1, adults: 2, kids: 2 },
@@ -1347,47 +1332,25 @@
       renderFormControls();
     }
 
-    function selectFamily(familyName, isCustom = false) {
-      hideFormError();
-      state.isCustomFamily = isCustom;
-      state.selectedFamily = isCustom ? "" : familyName;
-
-      const customWrap = document.getElementById("customFamilyWrap");
-      customWrap.classList.toggle("is-visible", isCustom);
-      if (isCustom) {
-        document.getElementById("customFamilyInput").focus();
-      }
-
-      const existing = !isCustom ? findExistingRecord(familyName) : null;
+    function syncExistingHint_(applyValues = false) {
+      const name = document.getElementById("familyNameInput").value.trim();
+      const existing = findExistingRecord(name);
       const prefillBanner = document.getElementById("prefillBanner");
+      const submitBtn = document.getElementById("submitBtn");
+
       if (existing) {
-        applyRecordToForm(existing);
-        prefillBanner.textContent = `✏️ 已帶入「${existing.family}」目前登記資料，修改後送出將自動覆蓋更新。`;
+        if (applyValues) {
+          applyRecordToForm(existing);
+          prefillBanner.textContent = `✏️ 已帶入「${existing.family}」目前登記資料，修改後送出將自動覆蓋更新。`;
+        } else {
+          prefillBanner.textContent = `✏️ 名單中已有「${existing.family}」的紀錄，本次送出將自動覆蓋更新。`;
+        }
         prefillBanner.classList.add("is-visible");
-        document.getElementById("submitBtn").textContent = "✏️ 更新 12/24 夜衝登記";
+        submitBtn.textContent = "✏️ 更新 12/24 夜衝登記";
       } else {
         prefillBanner.classList.remove("is-visible");
-        document.getElementById("submitBtn").textContent = "🎄 送出 12/24 夜衝登記";
+        submitBtn.textContent = "🎄 送出 12/24 夜衝登記";
       }
-
-      renderFamilyPills();
-    }
-
-    function renderFamilyPills() {
-      const wrap = document.getElementById("familyPills");
-      const recordedSet = new Set(state.records.map((r) => r.family.toLowerCase()));
-      const chips = DEFAULT_FAMILIES.map((name) => {
-        const selected = !state.isCustomFamily && state.selectedFamily === name;
-        const done = recordedSet.has(name.toLowerCase());
-        return `<button type="button" class="choice-pill${selected ? " is-selected" : ""}" data-family="${escapeHtml(name)}">
-          ${done ? '<span class="done-dot" title="已登記"></span>' : ""}
-          <span>${escapeHtml(name)}</span>
-        </button>`;
-      });
-      chips.push(
-        `<button type="button" class="choice-pill choice-pill--custom${state.isCustomFamily ? " is-selected" : ""}" data-family="__custom__">＋ 其他家庭（自填）</button>`
-      );
-      wrap.innerHTML = chips.join("");
     }
 
     function renderFormControls() {
@@ -1418,19 +1381,13 @@
       const adults = nightList.reduce((acc, r) => acc + r.adults, 0);
       const kids = nightList.reduce((acc, r) => acc + r.kids, 0);
 
-      const defaultLower = new Set(DEFAULT_FAMILIES.map((n) => n.toLowerCase()));
-      const defaultRepliedCount = state.records.filter((r) => defaultLower.has(r.family.toLowerCase())).length;
-      const customCount = Math.max(0, state.records.length - defaultRepliedCount);
-
       document.getElementById("kpiNightFamilies").textContent = `${nightFamilies} 家`;
       document.getElementById("kpiNightSub").textContent = nightFamilies > 0 ? "12/24 平安夜先點燈開聊！" : "尚無夜衝登記";
       document.getElementById("kpiTentsCars").textContent = `${tents} 帳 / ${cars} 車`;
       document.getElementById("kpiPeople").textContent = `${adults} 大 ${kids} 小`;
       document.getElementById("kpiPeopleTotal").textContent = `合計 ${adults + kids} 人`;
       document.getElementById("kpiProgress").textContent = `${state.records.length} 家`;
-      document.getElementById("kpiProgressSub").textContent = customCount > 0
-        ? `快選 ${defaultRepliedCount} 家 ＋ 自填 ${customCount} 家`
-        : "含快選＆自填家庭";
+      document.getElementById("kpiProgressSub").textContent = state.records.length > 0 ? "目前已登記總家數" : "尚無家庭登記";
     }
 
     function renderRoster() {
@@ -1488,30 +1445,13 @@
           </article>`;
         }).join("");
       }
-
-      const recordedSet = new Set(state.records.map((r) => r.family.toLowerCase()));
-      const pending = DEFAULT_FAMILIES.filter((name) => !recordedSet.has(name.toLowerCase()));
-      const pendingBox = document.getElementById("pendingBox");
-      const pendingChips = document.getElementById("pendingChips");
-      const pendingTitle = document.getElementById("pendingTitle");
-
-      if (pending.length === 0) {
-        pendingTitle.textContent = `🎉 預設 ${DEFAULT_FAMILIES.length} 家都已經完成登記囉！`;
-        pendingChips.innerHTML = "";
-      } else {
-        pendingBox.style.display = "block";
-        pendingTitle.textContent = `⏳ 尚未登記快選名單（共 ${pending.length} 家，點擊名稱即可快速幫填）：`;
-        pendingChips.innerHTML = pending
-          .map((name) => `<button type="button" class="pending-chip" data-pick-pending="${escapeHtml(name)}">${escapeHtml(name)}</button>`)
-          .join("");
-      }
     }
 
     function renderAll() {
-      renderFamilyPills();
       renderFormControls();
       renderKPIs();
       renderRoster();
+      syncExistingHint_(false);
     }
 
     function showFormError(msg) {
@@ -1566,15 +1506,9 @@
       return lines.join("\n");
     }
 
-    document.getElementById("familyPills").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-family]");
-      if (!btn) return;
-      const val = btn.dataset.family;
-      if (val === "__custom__") {
-        selectFamily("", true);
-      } else {
-        selectFamily(val, false);
-      }
+    document.getElementById("familyNameInput").addEventListener("input", () => {
+      hideFormError();
+      syncExistingHint_(false);
     });
 
     document.getElementById("statusGrid").addEventListener("click", (e) => {
@@ -1613,21 +1547,9 @@
       const btn = e.target.closest("button[data-edit-family]");
       if (!btn) return;
       const fam = btn.dataset.editFamily;
-      if (DEFAULT_FAMILIES.includes(fam)) {
-        selectFamily(fam, false);
-      } else {
-        selectFamily("", true);
-        document.getElementById("customFamilyInput").value = fam;
-        const rec = findExistingRecord(fam);
-        if (rec) applyRecordToForm(rec);
-      }
-      document.getElementById("regFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    document.getElementById("pendingChips").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-pick-pending]");
-      if (!btn) return;
-      selectFamily(btn.dataset.pickPending, false);
+      document.getElementById("familyNameInput").value = fam;
+      hideFormError();
+      syncExistingHint_(true);
       document.getElementById("regFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
@@ -1648,12 +1570,10 @@
       e.preventDefault();
       hideFormError();
 
-      const familyName = state.isCustomFamily
-        ? document.getElementById("customFamilyInput").value.trim()
-        : state.selectedFamily;
-
+      const familyName = document.getElementById("familyNameInput").value.trim();
       if (!familyName) {
-        showFormError("請先選擇家庭名稱，或選擇「＋ 其他家庭（自填）」並輸入名稱喔！");
+        showFormError("請先輸入家庭名稱喔！");
+        document.getElementById("familyNameInput").focus();
         return;
       }
 
@@ -1671,15 +1591,11 @@
 
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      const origLabel = btn.textContent;
       btn.textContent = "⏳ 傳送中…";
 
       try {
         const result = await saveRecord(record);
         state.lastSavedRecord = record;
-        if (DEFAULT_FAMILIES.includes(record.family)) {
-          state.selectedFamily = record.family;
-        }
 
         const successBox = document.getElementById("submitSuccessBox");
         const successMsg = document.getElementById("submitSuccessMsg");
@@ -1694,7 +1610,7 @@
         showFormError(`送出失敗：${err.message || "請檢查網路或試算表設定"}`);
       } finally {
         btn.disabled = false;
-        btn.textContent = origLabel === "⏳ 傳送中…" ? "✏️ 更新 12/24 夜衝登記" : origLabel;
+        syncExistingHint_(false);
       }
     });
 
