@@ -850,6 +850,81 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Campsite Note Card */
+    .site-note-card {
+      background: #FFFDF8;
+      border: 1.5px solid #D9CEB8;
+      border-radius: 20px;
+      padding: 18px 22px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(45, 90, 67, 0.06);
+    }
+
+    .site-note-head {
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #EAE2D3;
+      font-size: 18.5px;
+      font-weight: 900;
+      color: #214031;
+    }
+
+    .site-note-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .site-note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .site-note-item {
+      background: #F6F9F6;
+      border: 1px solid #CFE0D4;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 15px;
+      color: #2D3530;
+      line-height: 1.55;
+    }
+
+    .site-note-item--warm {
+      background: #FFF9EE;
+      border-color: #EAD3A8;
+    }
+
+    .site-note-item strong { color: #1F4E37; }
+    .site-note-item--warm strong { color: #8A4F0B; }
+
+    .site-note-photo {
+      background: #FFFFFF;
+      border: 1.5px solid #DFD5C3;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(42, 46, 43, 0.08);
+    }
+
+    .site-note-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .site-note-caption {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #545D56;
+      padding: 7px 10px;
+      background: #FAF6EE;
+      text-align: center;
+    }
+
     .footer {
       text-align: center;
       font-size: 14px;
@@ -895,7 +970,8 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .roster-list {
+      .roster-list,
+      .site-note-grid {
         grid-template-columns: 1fr;
       }
 
@@ -948,6 +1024,25 @@
         <div class="kpi-label">已回覆家數</div>
         <div class="kpi-value" id="kpiProgress">0 家</div>
         <div class="kpi-sub" id="kpiProgressSub">尚無家庭登記</div>
+      </div>
+    </section>
+
+    <!-- Campsite Note: 2F Canopy & Hollow Brick -->
+    <section class="site-note-card" id="siteNoteCard" aria-label="營位備註">
+      <div class="site-note-head">⛺ 營位備註：二樓雨棚區＆空心磚固定</div>
+      <div class="site-note-grid">
+        <div class="site-note-list">
+          <div class="site-note-item">
+            <strong>📍 營位位置：</strong>本次營區位於 <strong>二樓雨棚</strong>，免擔心日曬雨淋。
+          </div>
+          <div class="site-note-item site-note-item--warm">
+            <strong>🧱 搭帳固定方式：</strong>二樓現場有提供<strong>可綁營繩的空心磚</strong>（如附圖），建議各家攜帶營繩、S 鉤或彈力繩方便綁紮固定帳篷喔！
+          </div>
+        </div>
+        <figure class="site-note-photo">
+          <img src="assets/xmas_hollow_brick.jpg" alt="二樓雨棚區現場提供之空心磚" />
+          <figcaption class="site-note-caption">▲ 二樓雨棚區現場提供之空心磚（可直接穿孔綁繩固定帳篷）</figcaption>
+        </figure>
       </div>
     </section>
 
