@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第二屆耶誕露營｜12/24 夜衝登記表</title>
+  <meta name="description" content="12/24（四）第二屆耶誕露營平安夜夜衝登記與即時名單統計，支援 14 家快選與自填家庭，手機快速填寫。" />
+  <meta property="og:title" content="第二屆耶誕露營｜12/24 夜衝登記表" />
+  <meta property="og:description" content="小怪獸放風所 12/24 平安夜夜衝登記表：快選或自填家庭、抵達時段、帳數人數即時統計，一鍵複製貼回 LINE 群組。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bobi1001020-jen.github.io/2027-camping/xmas-night.html" />
+  <meta property="og:image" content="https://bobi1001020-jen.github.io/2027-camping/assets/camping_banner.jpg" />
+  <style>
+    :root {
+      --bg-outer: #E6DDD0;
+      --bg-poster: #FAF5EB;
+      --card-bg: #FFFFFF;
+      --text-main: #2A2E2B;
+      --text-muted: #626B64;
+      --navy: #243856;
+      --navy-soft: #EEF2F7;
+      --xmas-red: #B8433E;
+      --xmas-red-soft: #FDF0EE;
+      --pine: #2B6249;
+      --pine-soft: #EDF5F0;
+      --amber: #D98A2B;
+      --amber-soft: #FFF8E8;
+      --amber-border: #E09F3E;
+      --sage-bg: #F2F7F3;
+      --sage-border: #B8D0C0;
+      --divider: #ECE5D8;
+      --border-soft: rgba(216, 206, 188, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-outer);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--bg-poster);
+      padding: 28px 38px 46px;
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1A332A 0%, #243A52 100%);
+      color: #FFFFFF;
+      padding: 22px 30px 26px;
+      box-shadow: 0 10px 28px rgba(34, 48, 40, 0.14);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .hero-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #F4EFE4;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background-color 0.16s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 232, 0.16);
+      border: 1px solid rgba(255, 224, 166, 0.42);
+      color: #FFE7B8;
+    }
+
+    .sync-pill.is-live {
+      background: rgba(43, 98, 73, 0.38);
+      border-color: rgba(155, 226, 185, 0.55);
+      color: #D7F8E4;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 245, 224, 0.14);
+      border: 1px solid rgba(255, 224, 166, 0.4);
+      color: #FFE7B8;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.24;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #E7DFCE;
+      margin-bottom: 14px;
+    }
+
+    .hero-notice {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 228, 174, 0.3);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 14.5px;
+      color: #FFF4DC;
+      line-height: 1.55;
+    }
+
+    .mode-banner {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #6B430D;
+    }
+
+    .mode-banner.is-hidden {
+      display: none;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(45, 90, 67, 0.06);
+    }
+
+    .kpi-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .kpi-card--pine .kpi-value { color: var(--pine); }
+    .kpi-card--red .kpi-value { color: var(--xmas-red); }
+    .kpi-card--amber .kpi-value { color: #A66111; }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: #7A827C;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Section Label */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-left: 2px;
+    }
+
+    .section-label-bar {
+      width: 6px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--pine);
+    }
+
+    .section-label h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #243B2E;
+      letter-spacing: 0.03em;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 5px 18px rgba(45, 90, 67, 0.07);
+      padding: 24px 26px;
+      margin-bottom: 26px;
+    }
+
+    .field-block {
+      margin-bottom: 22px;
+    }
+
+    .field-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #22352C;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .field-hint {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .choice-pill {
+      border: 1.5px solid #D4CEC2;
+      background: #FCF9F4;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .choice-pill:hover {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+
+    .choice-pill.is-selected {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(43, 98, 73, 0.25);
+    }
+
+    .choice-pill--custom {
+      border-style: dashed;
+      border-color: #B9976B;
+      background: #FFFDF8;
+    }
+
+    .choice-pill .done-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #40A86F;
+      flex-shrink: 0;
+    }
+
+    .choice-pill.is-selected .done-dot {
+      background: #FFE28A;
+    }
+
+    .custom-family-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .custom-family-wrap.is-visible {
+      display: block;
+    }
+
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15.5px;
+      color: var(--text-main);
+      background: #FCF9F4;
+      border: 1.5px solid #D4CEC2;
+      border-radius: 12px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      border-color: var(--pine);
+      background: #FFFFFF;
+    }
+
+    .textarea-input {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .prefill-banner {
+      margin-top: 10px;
+      background: var(--pine-soft);
+      border: 1px solid var(--sage-border);
+      color: #204E37;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .prefill-banner.is-visible {
+      display: block;
+    }
+
+    /* Status Cards */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .status-card {
+      border: 2px solid #DDD6C8;
+      background: #FCF9F4;
+      border-radius: 14px;
+      padding: 14px 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .status-card:hover {
+      border-color: #B4A893;
+    }
+
+    .status-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .status-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .status-card[data-status="night"].is-selected {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(36, 56, 86, 0.14);
+    }
+
+    .status-card[data-status="night"].is-selected .status-card-top {
+      color: var(--navy);
+    }
+
+    .status-card[data-status="morning"].is-selected {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      box-shadow: 0 4px 12px rgba(43, 98, 73, 0.14);
+    }
+
+    .status-card[data-status="morning"].is-selected .status-card-top {
+      color: var(--pine);
+    }
+
+    .status-card[data-status="undecided"].is-selected {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      box-shadow: 0 4px 12px rgba(217, 138, 43, 0.14);
+    }
+
+    .status-card[data-status="undecided"].is-selected .status-card-top {
+      color: #9A580D;
+    }
+
+    /* Night Details Box */
+    .night-details {
+      background: #F6F8FB;
+      border: 1.5px solid #D3DCE8;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      transition: opacity 0.18s ease;
+    }
+
+    .night-details.is-hidden {
+      display: none;
+    }
+
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stepper-box {
+      background: #FFFFFF;
+      border: 1px solid #D8E0EB;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stepper-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .stepper-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stepper-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid #C8D3E2;
+      background: #F2F5F9;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stepper-btn:hover {
+      background: #E2E9F2;
+    }
+
+    .stepper-val {
+      font-size: 20px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Submit & Feedback */
+    .submit-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--xmas-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(184, 67, 62, 0.25);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: #9E3732;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--pine);
+      border: 1.5px solid var(--sage-border);
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--pine-soft);
+    }
+
+    .form-error {
+      margin-top: 12px;
+      background: #FDECE8;
+      border: 1px solid #E89E8E;
+      color: #8F2B17;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .success-box {
+      margin-top: 14px;
+      background: var(--pine-soft);
+      border: 1.5px solid #8CC0A0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .success-box.is-visible {
+      display: flex;
+    }
+
+    .success-msg {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1B4B34;
+    }
+
+    /* Roster Toolbar & List */
+    .roster-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      border: 1.5px solid #D6CFC2;
+      background: #FCF9F4;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-tab.is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .roster-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .roster-item {
+      background: #FCF9F4;
+      border: 1px solid #E3DCCD;
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .roster-item--night {
+      background: #F7F9FC;
+      border-color: #CEDAE9;
+    }
+
+    .roster-item--morning {
+      background: #F4FAF6;
+      border-color: #C7DFCF;
+    }
+
+    .roster-item--undecided {
+      background: #FFFBF2;
+      border-color: #ECD8B1;
+    }
+
+    .roster-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .roster-family {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: #212824;
+    }
+
+    .status-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-badge--night {
+      background: #DEE7F3;
+      color: #213657;
+    }
+
+    .status-badge--morning {
+      background: #DDF0E4;
+      color: #1D553A;
+    }
+
+    .status-badge--undecided {
+      background: #FDE9C4;
+      color: #8A4F09;
+    }
+
+    .roster-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-chip {
+      font-size: 13px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid #DFD9CC;
+      color: #3D4540;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .roster-note {
+      font-size: 13.5px;
+      color: #4D554F;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 8px;
+      padding: 6px 10px;
+      border: 1px dashed #D7D0C2;
+    }
+
+    .roster-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .roster-time {
+      font-size: 12px;
+      color: #7D857E;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edit-btn {
+      background: #FFFFFF;
+      border: 1px solid #C8C1B4;
+      color: #3B443E;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .edit-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 600;
+      background: #FCF9F4;
+      border: 1.5px dashed #DDD4C3;
+      border-radius: 14px;
+    }
+
+    .pending-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--divider);
+    }
+
+    .pending-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .pending-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pending-chip {
+      border: 1.5px dashed #C7BFA9;
+      background: #FCF9F4;
+      color: #545C56;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pending-chip:hover {
+      border-color: var(--xmas-red);
+      color: var(--xmas-red);
+      background: var(--xmas-red-soft);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #1F352B;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #777D75;
+      letter-spacing: 0.05em;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 760px) {
+      .page-wrap {
+        padding: 16px 14px 36px;
+      }
+
+      .hero {
+        padding: 18px 18px 20px;
+        border-radius: 20px;
+      }
+
+      .hero-title {
+        font-size: 25px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .kpi-value {
+        font-size: 21px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stepper-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .roster-list {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top-bar">
+        <a class="back-link" href="./xmas.html">← 返回耶誕露營活動行程表</a>
+        <div class="sync-pill" id="syncStatusPill">🟡 本機預覽模式</div>
+      </div>
+      <div class="hero-badge">2026.12.24 (四) 平安夜夜衝 ・ 小怪獸放風所</div>
+      <h1 class="hero-title">12/24 耶誕露營夜衝登記表</h1>
+      <p class="hero-sub">請各家登記平安夜是否夜衝與預計抵達時間，方便大家安排營位進場與點燈暖身！</p>
+      <div class="hero-notice">
+        🎄 <strong>夜衝貼心提醒</strong>：夜衝開放進場時間與夜衝費用依營區／LINE 群組公告為準；若行程有異動，只要選取（或輸入）同一家庭名稱重新送出即可自動覆蓋更新，不會重複計算喔！
+      </div>
+    </header>
+
+    <!-- Mode Banner (hidden in live Google Sheets mode) -->
+    <div class="mode-banner" id="previewModeBanner">
+      <span>💡</span>
+      <span>目前為<strong>本機預覽模式</strong>，填寫資料僅暫存於此裝置。</span>
+    </div>
+
+    <!-- Live Summary KPIs -->
+    <section class="kpi-grid" aria-label="12/24 夜衝即時統計">
+      <div class="kpi-card kpi-card--pine">
+        <div class="kpi-label">參加夜衝家數</div>
+        <div class="kpi-value" id="kpiNightFamilies">0 家</div>
+        <div class="kpi-sub" id="kpiNightSub">尚無夜衝登記</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">夜衝總帳數／車數</div>
+        <div class="kpi-value" id="kpiTentsCars">0 帳 / 0 車</div>
+        <div class="kpi-sub">僅計算選擇夜衝家庭</div>
+      </div>
+      <div class="kpi-card kpi-card--red">
+        <div class="kpi-label">夜衝總人數</div>
+        <div class="kpi-value" id="kpiPeople">0 大 0 小</div>
+        <div class="kpi-sub" id="kpiPeopleTotal">合計 0 人</div>
+      </div>
+      <div class="kpi-card kpi-card--amber">
+        <div class="kpi-label">已回覆家數</div>
+        <div class="kpi-value" id="kpiProgress">0 家</div>
+        <div class="kpi-sub" id="kpiProgressSub">含快選＆自填家庭</div>
+      </div>
+    </section>
+
+    <!-- Registration Form -->
+    <div class="section-label">
+      <div class="section-label-bar"></div>
+      <h2>填寫／更新各家夜衝狀態</h2>
+    </div>
+
+    <section class="card" id="regFormCard">
+      <form id="nightRegForm" novalidate>
+        <!-- Step 1: Family Name -->
+        <div class="field-block">
+          <div class="field-title">
+            <span>1. 選擇或輸入家庭名稱</span>
+            <span class="field-hint">不在名單內可點「＋ 其他家庭（自填）」；綠點代表已登記</span>
+          </div>
+          <div class="pill-grid" id="familyPills"></div>
+          <div class="custom-family-wrap" id="customFamilyWrap">
+            <input
+              type="text"
+              class="text-input"
+              id="customFamilyInput"
+              maxlength="30"
+              placeholder="請輸入家庭名稱（例如：小美家）"
+            />
+          </div>
+          <div class="prefill-banner" id="prefillBanner"></div>
+        </div>
+
+        <!-- Step 2: Status -->
+        <div class="field-block">
+          <div class="field-title">
+            <span>2. 12/24（四）平安夜是否參加夜衝？</span>
+          </div>
+          <div class="status-grid" id="statusGrid">
+            <button type="button" class="status-card is-selected" data-status="night">
+              <div class="status-card-top">🌙 參加 12/24 夜衝</div>
+              <div class="status-card-desc">平安夜晚上進場搭帳＆點燈暖身</div>
+            </button>
+            <button type="button" class="status-card" data-status="morning">
+              <div class="status-card-top">☀️ 12/25 早上進場</div>
+              <div class="status-card-desc">不夜衝，聖誕節早上準時到營區</div>
+            </button>
+            <button type="button" class="status-card" data-status="undecided">
+              <div class="status-card-top">🤔 尚未確定</div>
+              <div class="status-card-desc">還在協調請假／交通，確認後補改</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Night Arrival Details -->
+        <div class="night-details" id="nightDetailsSection">
+          <div class="field-title">
+            <span>3. 預計抵達營區時段＆人數</span>
+            <span class="field-hint">預估時間即可，方便鄰帳留車道空間</span>
+          </div>
+          <div class="pill-grid" id="timePills"></div>
+
+          <div class="stepper-grid">
+            <div class="stepper-box">
+              <div class="stepper-label">夜衝帳數</div>
+              <div class="stepper-ctrl">
+                <button type="button" class="stepper-btn" data-step="tents" data-delta="-1" aria-label="減少帳數">−</button>
+                <span class="stepper-val" id="valTents">1</span>
+                <button type="button" class="stepper-btn" data-step="tents" data-delta="1" aria-label="增加帳數">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">夜衝車數</div>
+              <div class="stepper-ctrl">
+                <button type="button" class="stepper-btn" data-step="cars" data-delta="-1" aria-label="減少車數">−</button>
+                <span class="stepper-val" id="valCars">1</span>
+                <button type="button" class="stepper-btn" data-step="cars" data-delta="1" aria-label="增加車數">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">大人人數</div>
+              <div class="stepper-ctrl">
+                <button type="button" class="stepper-btn" data-step="adults" data-delta="-1" aria-label="減少大人人數">−</button>
+                <span class="stepper-val" id="valAdults">2</span>
+                <button type="button" class="stepper-btn" data-step="adults" data-delta="1" aria-label="增加大人人數">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">小孩人數</div>
+              <div class="stepper-ctrl">
+                <button type="button" class="stepper-btn" data-step="kids" data-delta="-1" aria-label="減少小孩人數">−</button>
+                <span class="stepper-val" id="valKids">2</span>
+                <button type="button" class="stepper-btn" data-step="kids" data-delta="1" aria-label="增加小孩人數">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Note -->
+        <div class="field-block">
+          <div class="field-title">
+            <span>4. 備註（選填）</span>
+            <span class="field-hint">如：帶宵夜熱飲分享、需協助夜搭、會帶燈串裝飾等</span>
+          </div>
+          <textarea
+            class="textarea-input"
+            id="noteInput"
+            maxlength="200"
+            placeholder="例如：預計 19:30 到、會帶熱可可分享，晚到麻煩幫忙留車道～"
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-row">
+          <button type="submit" class="btn-primary" id="submitBtn">🎄 送出 12/24 夜衝登記</button>
+        </div>
+
+        <div class="form-error" id="formError"></div>
+
+        <div class="success-box" id="submitSuccessBox">
+          <span class="success-msg" id="submitSuccessMsg">✅ 登記完成！</span>
+          <button type="button" class="btn-secondary" id="copySingleLineBtn">📋 複製 LINE 回報文字</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Live Roster -->
+    <div class="section-label">
+      <div class="section-label-bar"></div>
+      <h2>即時夜衝名單與進度</h2>
+    </div>
+
+    <section class="card">
+      <div class="roster-toolbar">
+        <div class="filter-tabs" id="filterTabs">
+          <button type="button" class="filter-tab is-active" data-filter="all">全部 (0)</button>
+          <button type="button" class="filter-tab" data-filter="night">參加夜衝 (0)</button>
+          <button type="button" class="filter-tab" data-filter="morning">12/25 進場 (0)</button>
+          <button type="button" class="filter-tab" data-filter="undecided">尚未確定 (0)</button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-secondary" id="refreshBtn">🔄 重新整理</button>
+          <button type="button" class="btn-secondary" id="copySummaryBtn">📋 複製完整統計（貼 LINE）</button>
+        </div>
+      </div>
+
+      <div class="roster-list" id="rosterList"></div>
+
+      <div class="pending-box" id="pendingBox">
+        <div class="pending-title" id="pendingTitle">⏳ 尚未登記快選家庭（點擊名稱即可快速幫填）：</div>
+        <div class="pending-chips" id="pendingChips"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      第二屆耶誕露營活動 ・ 小怪獸放風所 ・ 12/24 平安夜夜衝登記
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已複製！</div>
+
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxNB13LXK2WvFq9P8GRdm-oZI630Mm4AHn7eQVFLqTOys0r_2XwmYTbMkhwW7YAoMDH/exec";
+
+    const DEFAULT_FAMILIES = [
+      "榛溱家", "mindy家", "冠麟家", "Alice家", "小郭家",
+      "Eva家", "Jean家", "Jean小叔家", "Crystal家", "Bella家",
+      "蕾蕾家", "惠文家", "怡君家", "煜恩家"
+    ];
+
+    const ARRIVAL_TIMES = [
+      "17:00 - 18:00",
+      "18:00 - 19:00",
+      "19:00 - 20:00",
+      "20:00 - 21:00",
+      "21:00 以後",
+      "時間未定"
+    ];
+
+    const LOCAL_STORAGE_KEY = "camping_2026_xmas_night_v1";
+
+    const STATUS_META = {
+      night: { label: "參加 12/24 夜衝", short: "參加夜衝", badgeClass: "status-badge--night", cardClass: "roster-item--night", icon: "🌙" },
+      morning: { label: "12/25 早上進場", short: "12/25 進場", badgeClass: "status-badge--morning", cardClass: "roster-item--morning", icon: "☀️" },
+      undecided: { label: "尚未確定", short: "尚未確定", badgeClass: "status-badge--undecided", cardClass: "roster-item--undecided", icon: "🤔" }
+    };
+
+    const STEPPER_LIMITS = {
+      tents: { min: 1, max: 10 },
+      cars: { min: 1, max: 10 },
+      adults: { min: 1, max: 20 },
+      kids: { min: 0, max: 20 }
+    };
+
+    const state = {
+      records: [],
+      selectedFamily: "",
+      isCustomFamily: false,
+      status: "night",
+      arrivalTime: "18:00 - 19:00",
+      counts: { tents: 1, cars: 1, adults: 2, kids: 2 },
+      filter: "all",
+      lastSavedRecord: null
+    };
+
+    function isLiveMode() {
+      return /^https:\/\/script\.google\.com\//.test(GAS_WEB_APP_URL.trim());
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeRecord(raw) {
+      const status = STATUS_META[raw.status] ? raw.status : "night";
+      const isNight = status === "night";
+      return {
+        family: String(raw.family || "").trim(),
+        status,
+        arrivalTime: isNight ? (String(raw.arrivalTime || "").trim() || "時間未定") : "",
+        tents: isNight ? Math.max(1, parseInt(raw.tents, 10) || 1) : 0,
+        cars: isNight ? Math.max(1, parseInt(raw.cars, 10) || 1) : 0,
+        adults: isNight ? Math.max(1, parseInt(raw.adults, 10) || 2) : 0,
+        kids: isNight ? Math.max(0, parseInt(raw.kids, 10) || 0) : 0,
+        note: String(raw.note || "").trim(),
+        updatedAt: String(raw.updatedAt || new Date().toISOString())
+      };
+    }
+
+    function sortRecords(list) {
+      const order = { night: 0, morning: 1, undecided: 2 };
+      const timeIdx = (t) => {
+        const idx = ARRIVAL_TIMES.indexOf(t);
+        return idx === -1 ? 99 : idx;
+      };
+      return [...list].sort((a, b) => {
+        const sd = (order[a.status] ?? 9) - (order[b.status] ?? 9);
+        if (sd !== 0) return sd;
+        if (a.status === "night") {
+          const td = timeIdx(a.arrivalTime) - timeIdx(b.arrivalTime);
+          if (td !== 0) return td;
+        }
+        return String(b.updatedAt).localeCompare(String(a.updatedAt));
+      });
+    }
+
+    function formatLocalTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${m}/${day} ${hh}:${mm}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("is-visible");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("is-visible"), 2200);
+    }
+
+    async function copyTextWithFallback(text, okMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg);
+          return;
+        }
+      } catch (e) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(okMsg);
+      } catch (err) {
+        showToast("請手動長按文字複製");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function readLocalRecords() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return sortRecords(parsed.map(normalizeRecord).filter((r) => r.family));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocalRecords(list) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    async function fetchRecords(silent = false) {
+      if (!isLiveMode()) {
+        state.records = readLocalRecords();
+        renderAll();
+        return false;
+      }
+      try {
+        const url = `${GAS_WEB_APP_URL.trim()}?action=list&_=${Date.now()}`;
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error(data?.error || "讀取失敗");
+        state.records = sortRecords((data.records || []).map(normalizeRecord).filter((r) => r.family));
+        renderAll();
+        if (!silent) showToast("已更新最新夜衝名單！");
+        return true;
+      } catch (err) {
+        if (!silent) showToast("無法連線試算表，請稍後再試");
+        return false;
+      }
+    }
+
+    async function saveRecord(record) {
+      if (!isLiveMode()) {
+        const list = readLocalRecords();
+        const key = record.family.toLowerCase();
+        const idx = list.findIndex((r) => r.family.toLowerCase() === key);
+        const existed = idx >= 0;
+        if (existed) {
+          list[idx] = record;
+        } else {
+          list.push(record);
+        }
+        const sorted = sortRecords(list);
+        writeLocalRecords(sorted);
+        state.records = sorted;
+        return { existed };
+      }
+
+      const res = await fetch(GAS_WEB_APP_URL.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "upsert", record })
+      });
+      const data = await res.json();
+      if (!data || !data.ok) {
+        throw new Error(data?.error || "寫入 Google 試算表失敗");
+      }
+      if (Array.isArray(data.records)) {
+        state.records = sortRecords(data.records.map(normalizeRecord).filter((r) => r.family));
+      } else {
+        await fetchRecords(true);
+      }
+      return { existed: data.mode === "updated" };
+    }
+
+    function updateModeUI() {
+      const live = isLiveMode();
+      const pill = document.getElementById("syncStatusPill");
+      const banner = document.getElementById("previewModeBanner");
+      if (live) {
+        pill.textContent = "🟢 Google 試算表即時同步中";
+        pill.classList.add("is-live");
+        banner.classList.add("is-hidden");
+      } else {
+        pill.textContent = "🟡 本機預覽模式";
+        pill.classList.remove("is-live");
+        banner.classList.remove("is-hidden");
+      }
+    }
+
+    function findExistingRecord(familyName) {
+      const target = String(familyName || "").trim().toLowerCase();
+      if (!target) return null;
+      return state.records.find((r) => r.family.toLowerCase() === target) || null;
+    }
+
+    function applyRecordToForm(rec) {
+      state.status = rec.status;
+      if (rec.status === "night") {
+        state.arrivalTime = ARRIVAL_TIMES.includes(rec.arrivalTime) ? rec.arrivalTime : "時間未定";
+        state.counts = {
+          tents: rec.tents || 1,
+          cars: rec.cars || 1,
+          adults: rec.adults || 2,
+          kids: rec.kids ?? 0
+        };
+      }
+      document.getElementById("noteInput").value = rec.note || "";
+      renderFormControls();
+    }
+
+    function selectFamily(familyName, isCustom = false) {
+      hideFormError();
+      state.isCustomFamily = isCustom;
+      state.selectedFamily = isCustom ? "" : familyName;
+
+      const customWrap = document.getElementById("customFamilyWrap");
+      customWrap.classList.toggle("is-visible", isCustom);
+      if (isCustom) {
+        document.getElementById("customFamilyInput").focus();
+      }
+
+      const existing = !isCustom ? findExistingRecord(familyName) : null;
+      const prefillBanner = document.getElementById("prefillBanner");
+      if (existing) {
+        applyRecordToForm(existing);
+        prefillBanner.textContent = `✏️ 已帶入「${existing.family}」目前登記資料，修改後送出將自動覆蓋更新。`;
+        prefillBanner.classList.add("is-visible");
+        document.getElementById("submitBtn").textContent = "✏️ 更新 12/24 夜衝登記";
+      } else {
+        prefillBanner.classList.remove("is-visible");
+        document.getElementById("submitBtn").textContent = "🎄 送出 12/24 夜衝登記";
+      }
+
+      renderFamilyPills();
+    }
+
+    function renderFamilyPills() {
+      const wrap = document.getElementById("familyPills");
+      const recordedSet = new Set(state.records.map((r) => r.family.toLowerCase()));
+      const chips = DEFAULT_FAMILIES.map((name) => {
+        const selected = !state.isCustomFamily && state.selectedFamily === name;
+        const done = recordedSet.has(name.toLowerCase());
+        return `<button type="button" class="choice-pill${selected ? " is-selected" : ""}" data-family="${escapeHtml(name)}">
+          ${done ? '<span class="done-dot" title="已登記"></span>' : ""}
+          <span>${escapeHtml(name)}</span>
+        </button>`;
+      });
+      chips.push(
+        `<button type="button" class="choice-pill choice-pill--custom${state.isCustomFamily ? " is-selected" : ""}" data-family="__custom__">＋ 其他家庭（自填）</button>`
+      );
+      wrap.innerHTML = chips.join("");
+    }
+
+    function renderFormControls() {
+      document.querySelectorAll("#statusGrid .status-card").forEach((btn) => {
+        btn.classList.toggle("is-selected", btn.dataset.status === state.status);
+      });
+
+      const nightBox = document.getElementById("nightDetailsSection");
+      nightBox.classList.toggle("is-hidden", state.status !== "night");
+
+      const timeWrap = document.getElementById("timePills");
+      timeWrap.innerHTML = ARRIVAL_TIMES.map((t) => {
+        const sel = state.arrivalTime === t;
+        return `<button type="button" class="choice-pill${sel ? " is-selected" : ""}" data-time="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
+      }).join("");
+
+      document.getElementById("valTents").textContent = state.counts.tents;
+      document.getElementById("valCars").textContent = state.counts.cars;
+      document.getElementById("valAdults").textContent = state.counts.adults;
+      document.getElementById("valKids").textContent = state.counts.kids;
+    }
+
+    function renderKPIs() {
+      const nightList = state.records.filter((r) => r.status === "night");
+      const nightFamilies = nightList.length;
+      const tents = nightList.reduce((acc, r) => acc + r.tents, 0);
+      const cars = nightList.reduce((acc, r) => acc + r.cars, 0);
+      const adults = nightList.reduce((acc, r) => acc + r.adults, 0);
+      const kids = nightList.reduce((acc, r) => acc + r.kids, 0);
+
+      const defaultLower = new Set(DEFAULT_FAMILIES.map((n) => n.toLowerCase()));
+      const defaultRepliedCount = state.records.filter((r) => defaultLower.has(r.family.toLowerCase())).length;
+      const customCount = Math.max(0, state.records.length - defaultRepliedCount);
+
+      document.getElementById("kpiNightFamilies").textContent = `${nightFamilies} 家`;
+      document.getElementById("kpiNightSub").textContent = nightFamilies > 0 ? "12/24 平安夜先點燈開聊！" : "尚無夜衝登記";
+      document.getElementById("kpiTentsCars").textContent = `${tents} 帳 / ${cars} 車`;
+      document.getElementById("kpiPeople").textContent = `${adults} 大 ${kids} 小`;
+      document.getElementById("kpiPeopleTotal").textContent = `合計 ${adults + kids} 人`;
+      document.getElementById("kpiProgress").textContent = `${state.records.length} 家`;
+      document.getElementById("kpiProgressSub").textContent = customCount > 0
+        ? `快選 ${defaultRepliedCount} 家 ＋ 自填 ${customCount} 家`
+        : "含快選＆自填家庭";
+    }
+
+    function renderRoster() {
+      const counts = {
+        all: state.records.length,
+        night: state.records.filter((r) => r.status === "night").length,
+        morning: state.records.filter((r) => r.status === "morning").length,
+        undecided: state.records.filter((r) => r.status === "undecided").length
+      };
+
+      document.querySelectorAll("#filterTabs .filter-tab").forEach((tab) => {
+        const f = tab.dataset.filter;
+        const labels = {
+          all: `全部 (${counts.all})`,
+          night: `參加夜衝 (${counts.night})`,
+          morning: `12/25 進場 (${counts.morning})`,
+          undecided: `尚未確定 (${counts.undecided})`
+        };
+        tab.textContent = labels[f];
+        tab.classList.toggle("is-active", state.filter === f);
+      });
+
+      const visible = state.filter === "all"
+        ? state.records
+        : state.records.filter((r) => r.status === state.filter);
+
+      const listEl = document.getElementById("rosterList");
+      if (visible.length === 0) {
+        const emptyText = state.records.length === 0
+          ? "目前還沒有家庭登記，歡迎成為第一家報到的平安夜露友 🎄"
+          : "此篩選分類目前沒有家庭紀錄。";
+        listEl.innerHTML = `<div class="empty-state">${escapeHtml(emptyText)}</div>`;
+      } else {
+        listEl.innerHTML = visible.map((r) => {
+          const meta = STATUS_META[r.status] || STATUS_META.night;
+          const chips = r.status === "night"
+            ? `<div class="roster-chips">
+                <span class="meta-chip">🕒 ${escapeHtml(r.arrivalTime)}</span>
+                <span class="meta-chip">⛺ ${r.tents} 帳 ${r.cars} 車</span>
+                <span class="meta-chip">👨‍👩‍👧‍👦 ${r.adults} 大 ${r.kids} 小</span>
+              </div>`
+            : "";
+          const noteHtml = r.note ? `<div class="roster-note">💬 ${escapeHtml(r.note)}</div>` : "";
+          return `<article class="roster-item ${meta.cardClass}">
+            <div class="roster-head">
+              <div class="roster-family">${escapeHtml(r.family)}</div>
+              <span class="status-badge ${meta.badgeClass}">${meta.icon} ${meta.short}</span>
+            </div>
+            ${chips}
+            ${noteHtml}
+            <div class="roster-foot">
+              <span class="roster-time">更新：${escapeHtml(formatLocalTime(r.updatedAt))}</span>
+              <button type="button" class="edit-btn" data-edit-family="${escapeHtml(r.family)}">✏️ 修改</button>
+            </div>
+          </article>`;
+        }).join("");
+      }
+
+      const recordedSet = new Set(state.records.map((r) => r.family.toLowerCase()));
+      const pending = DEFAULT_FAMILIES.filter((name) => !recordedSet.has(name.toLowerCase()));
+      const pendingBox = document.getElementById("pendingBox");
+      const pendingChips = document.getElementById("pendingChips");
+      const pendingTitle = document.getElementById("pendingTitle");
+
+      if (pending.length === 0) {
+        pendingTitle.textContent = `🎉 預設 ${DEFAULT_FAMILIES.length} 家都已經完成登記囉！`;
+        pendingChips.innerHTML = "";
+      } else {
+        pendingBox.style.display = "block";
+        pendingTitle.textContent = `⏳ 尚未登記快選名單（共 ${pending.length} 家，點擊名稱即可快速幫填）：`;
+        pendingChips.innerHTML = pending
+          .map((name) => `<button type="button" class="pending-chip" data-pick-pending="${escapeHtml(name)}">${escapeHtml(name)}</button>`)
+          .join("");
+      }
+    }
+
+    function renderAll() {
+      renderFamilyPills();
+      renderFormControls();
+      renderKPIs();
+      renderRoster();
+    }
+
+    function showFormError(msg) {
+      const el = document.getElementById("formError");
+      el.textContent = msg;
+      el.classList.add("is-visible");
+    }
+
+    function hideFormError() {
+      document.getElementById("formError").classList.remove("is-visible");
+    }
+
+    function formatSingleLineText(r) {
+      if (r.status === "night") {
+        const notePart = r.note ? `｜備註：${r.note}` : "";
+        return `【12/24 耶誕露營夜衝登記】\n${r.family}：參加夜衝｜預計 ${r.arrivalTime} 抵達｜${r.tents} 帳 ${r.cars} 車｜${r.adults} 大 ${r.kids} 小${notePart}`;
+      }
+      const meta = STATUS_META[r.status] || STATUS_META.morning;
+      const notePart = r.note ? `｜備註：${r.note}` : "";
+      return `【12/24 耶誕露營夜衝登記】\n${r.family}：${meta.label}${notePart}`;
+    }
+
+    function formatSummaryLineText() {
+      const nightList = state.records.filter((r) => r.status === "night");
+      const morningList = state.records.filter((r) => r.status === "morning");
+      const undecidedList = state.records.filter((r) => r.status === "undecided");
+      const tents = nightList.reduce((s, r) => s + r.tents, 0);
+      const cars = nightList.reduce((s, r) => s + r.cars, 0);
+      const adults = nightList.reduce((s, r) => s + r.adults, 0);
+      const kids = nightList.reduce((s, r) => s + r.kids, 0);
+
+      const lines = [
+        "【第二屆耶誕露營 12/24 夜衝統計】",
+        `🌙 參加夜衝：${nightList.length} 家（共 ${tents} 帳 ${cars} 車｜${adults} 大 ${kids} 小）`
+      ];
+
+      if (nightList.length > 0) {
+        nightList.forEach((r, i) => {
+          const notePart = r.note ? `（${r.note}）` : "";
+          lines.push(`${i + 1}. ${r.family}｜${r.arrivalTime}｜${r.tents} 帳 ${r.cars} 車｜${r.adults} 大 ${r.kids} 小${notePart}`);
+        });
+      } else {
+        lines.push("（目前尚無夜衝家庭）");
+      }
+
+      if (morningList.length > 0) {
+        lines.push("", `☀️ 12/25 早上進場（${morningList.length} 家）：${morningList.map((r) => r.family).join("、")}`);
+      }
+      if (undecidedList.length > 0) {
+        lines.push(`🤔 尚未確定（${undecidedList.length} 家）：${undecidedList.map((r) => r.family).join("、")}`);
+      }
+      return lines.join("\n");
+    }
+
+    document.getElementById("familyPills").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-family]");
+      if (!btn) return;
+      const val = btn.dataset.family;
+      if (val === "__custom__") {
+        selectFamily("", true);
+      } else {
+        selectFamily(val, false);
+      }
+    });
+
+    document.getElementById("statusGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-status]");
+      if (!btn) return;
+      state.status = btn.dataset.status;
+      renderFormControls();
+    });
+
+    document.getElementById("timePills").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-time]");
+      if (!btn) return;
+      state.arrivalTime = btn.dataset.time;
+      renderFormControls();
+    });
+
+    document.querySelector(".stepper-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-step]");
+      if (!btn) return;
+      const key = btn.dataset.step;
+      const delta = parseInt(btn.dataset.delta, 10) || 0;
+      const lim = STEPPER_LIMITS[key];
+      if (!lim) return;
+      state.counts[key] = Math.min(lim.max, Math.max(lim.min, state.counts[key] + delta));
+      renderFormControls();
+    });
+
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      renderRoster();
+    });
+
+    document.getElementById("rosterList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-edit-family]");
+      if (!btn) return;
+      const fam = btn.dataset.editFamily;
+      if (DEFAULT_FAMILIES.includes(fam)) {
+        selectFamily(fam, false);
+      } else {
+        selectFamily("", true);
+        document.getElementById("customFamilyInput").value = fam;
+        const rec = findExistingRecord(fam);
+        if (rec) applyRecordToForm(rec);
+      }
+      document.getElementById("regFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("pendingChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-pick-pending]");
+      if (!btn) return;
+      selectFamily(btn.dataset.pickPending, false);
+      document.getElementById("regFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      fetchRecords(false);
+    });
+
+    document.getElementById("copySummaryBtn").addEventListener("click", () => {
+      copyTextWithFallback(formatSummaryLineText(), "已複製完整夜衝統計，可直接貼到 LINE！");
+    });
+
+    document.getElementById("copySingleLineBtn").addEventListener("click", () => {
+      if (!state.lastSavedRecord) return;
+      copyTextWithFallback(formatSingleLineText(state.lastSavedRecord), "已複製回報文字，可直接貼回 LINE 群組！");
+    });
+
+    document.getElementById("nightRegForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideFormError();
+
+      const familyName = state.isCustomFamily
+        ? document.getElementById("customFamilyInput").value.trim()
+        : state.selectedFamily;
+
+      if (!familyName) {
+        showFormError("請先選擇家庭名稱，或選擇「＋ 其他家庭（自填）」並輸入名稱喔！");
+        return;
+      }
+
+      const record = normalizeRecord({
+        family: familyName,
+        status: state.status,
+        arrivalTime: state.arrivalTime,
+        tents: state.counts.tents,
+        cars: state.counts.cars,
+        adults: state.counts.adults,
+        kids: state.counts.kids,
+        note: document.getElementById("noteInput").value.trim(),
+        updatedAt: new Date().toISOString()
+      });
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      const origLabel = btn.textContent;
+      btn.textContent = "⏳ 傳送中…";
+
+      try {
+        const result = await saveRecord(record);
+        state.lastSavedRecord = record;
+        if (DEFAULT_FAMILIES.includes(record.family)) {
+          state.selectedFamily = record.family;
+        }
+
+        const successBox = document.getElementById("submitSuccessBox");
+        const successMsg = document.getElementById("submitSuccessMsg");
+        successMsg.textContent = result.existed
+          ? `✅ 已更新「${record.family}」的 12/24 夜衝登記資料！`
+          : `✅ 已完成「${record.family}」的 12/24 夜衝登記！`;
+        successBox.classList.add("is-visible");
+
+        renderAll();
+        showToast(result.existed ? "已更新登記資料" : "登記成功！");
+      } catch (err) {
+        showFormError(`送出失敗：${err.message || "請檢查網路或試算表設定"}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origLabel === "⏳ 傳送中…" ? "✏️ 更新 12/24 夜衝登記" : origLabel;
+      }
+    });
+
+    updateModeUI();
+    fetchRecords(true);
+  </script>
+</body>
+</html>
