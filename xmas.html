@@ -675,6 +675,48 @@
       text-align: center;
     }
 
+    .weather-sub {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #E4DFD3;
+    }
+
+    .weather-sub-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #3D4A3F;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .weather-item {
+      background: #F6F8F5;
+      border: 1px solid #DDE5DC;
+      border-left: 4px solid #67A498;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #3D4A3F;
+    }
+
+    .weather-item strong {
+      color: #2A4B42;
+    }
+
+    .weather-item > strong:first-child {
+      display: block;
+      margin-bottom: 3px;
+    }
+
     .footer {
       text-align: center;
       font-size: 14.5px;
@@ -722,7 +764,8 @@
 
       .gift-grid,
       .check-grid,
-      .site-note-grid {
+      .site-note-grid,
+      .weather-grid {
         grid-template-columns: 1fr;
       }
 
@@ -967,7 +1010,7 @@
             <span>12/24 夜衝登記</span>
           </a>
           <a class="hero-action-btn hero-action-btn--ghost" href="#gift-rules">🎄 交換禮物規則</a>
-          <a class="hero-action-btn hero-action-btn--ghost" href="#site-note">⛺ 二樓雨棚備註</a>
+          <a class="hero-action-btn hero-action-btn--ghost" href="#site-note">⛺ 雨棚＆天氣提醒</a>
         </div>
       </div>
     </header>
@@ -1165,6 +1208,27 @@
           <img src="assets/xmas_hollow_brick.jpg" alt="二樓雨棚區現場提供之空心磚" />
           <figcaption class="site-note-caption">▲ 二樓雨棚區現場提供之空心磚（可直接穿孔綁繩固定帳篷）</figcaption>
         </figure>
+      </div>
+      <div class="weather-sub">
+        <h3 class="weather-sub-title">🧥 12 月天氣與保暖貼心提醒</h3>
+        <div class="weather-grid">
+          <div class="weather-item">
+            <strong>🌡️ 日夜溫差大（洋蔥式穿搭）</strong>
+            12 月白天有太陽時較舒適，傍晚入夜與清晨氣溫明顯下降，建議採洋蔥式穿法方便穿脫。
+          </div>
+          <div class="weather-item">
+            <strong>🧣 二樓雨棚防風保暖</strong>
+            二樓雨棚雖能遮雨，夜間仍較通風涼爽，建議備妥<strong>防風外套、毛帽、保暖襪與暖暖包</strong>。
+          </div>
+          <div class="weather-item">
+            <strong>🛏️ 夜間睡眠保暖</strong>
+            攜帶<strong>保暖睡袋／厚棉被、毛毯</strong>，怕冷可自備<strong>電熱毯</strong>（請留意營區用電安全，避免同時使用高瓦數電器）。
+          </div>
+          <div class="weather-item">
+            <strong>☕ 熱飲＆小孩備用衣物</strong>
+            可備保溫瓶裝熱飲暖身，並幫愛跑跳的小朋友多帶 <strong>1–2 套換洗衣物</strong>，流汗即時更換不易著涼。
+          </div>
+        </div>
       </div>
     </section>
 
