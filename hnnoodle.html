@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紅牛刀削牛肉麵｜團購點單系統</title>
+  <meta name="description" content="紅牛刀削牛肉麵（刀削麵系列、麻辣鍋、料理包系列）團購點單系統，支援規格選購、自動統計總表、LINE 接龍複製與 Google 試算表即時同步。" />
+  <meta property="og:title" content="紅牛刀削牛肉麵｜團購點單系統" />
+  <meta property="og:description" content="刀削麵系列、麻辣鍋、料理包系列共 15 項商品線上點單，自動計算金額、一鍵複製 LINE 點單文字與團主下單總表。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bobi1001020-jen.github.io/2027-camping/hnnoodle.html" />
+  <meta property="og:image" content="https://www.hnnoodle.com.tw/cms/upload/product/images/1755241578252.jpg" />
+  <style>
+    :root {
+      --bg-outer: #E8DFD3;
+      --bg-page: #FAF5EB;
+      --card-bg: #FFFFFF;
+      --text-main: #2A2523;
+      --text-muted: #6A605C;
+      --primary: #B83B2A;
+      --primary-dark: #8F2B1D;
+      --primary-soft: #FDF0ED;
+      --forest: #2F6B4F;
+      --forest-soft: #EDF5F0;
+      --amber: #D98A2B;
+      --amber-soft: #FFF8E8;
+      --amber-border: #E09F3E;
+      --divider: #ECE3D6;
+      --border-soft: rgba(212, 198, 182, 0.85);
+      --shadow-sm: 0 4px 14px rgba(46, 26, 24, 0.06);
+      --shadow-md: 0 10px 28px rgba(46, 26, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-outer);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    .page-wrap {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--bg-page);
+      padding: 24px 28px 48px;
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #5C1E18 0%, #2E1A18 100%);
+      color: #FFFFFF;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFE9E3;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 232, 0.16);
+      border: 1px solid rgba(255, 224, 166, 0.45);
+      color: #FFE7B8;
+    }
+
+    .sync-pill.is-live {
+      background: rgba(47, 107, 79, 0.45);
+      border-color: rgba(155, 226, 185, 0.6);
+      color: #D7F8E4;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      color: rgba(255, 240, 235, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFF5F2;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .source-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Preview Banner */
+    .preview-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #6B4710;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preview-banner.is-hidden {
+      display: none;
+    }
+
+    /* KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .kpi-val.is-primary {
+      color: var(--primary);
+    }
+
+    .kpi-val.is-forest {
+      color: var(--forest);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: #EFE6DA;
+      padding: 6px;
+      border-radius: 16px;
+    }
+
+    .main-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .main-tab-btn.is-active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 2px 10px rgba(46, 26, 24, 0.08);
+    }
+
+    .tab-panel.is-hidden {
+      display: none;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border-soft);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      border: 1px solid var(--border-soft);
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      min-width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184, 59, 42, 0.12);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-soft);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .product-card.has-qty {
+      border-color: var(--primary);
+      box-shadow: 0 6px 20px rgba(184, 59, 42, 0.14);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #F4EDE4;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #8A6A62;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .product-img-wrap.is-fallback img {
+      display: none;
+    }
+
+    .product-img-wrap.is-fallback .img-fallback {
+      display: flex;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(46, 26, 24, 0.82);
+      color: #FFF5F2;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .product-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .ext-link {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #F4EFE8;
+    }
+
+    .ext-link:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .variants-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .variant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #FAF7F3;
+      border: 1px solid #EDE5DC;
+    }
+
+    .variant-row.is-selected {
+      background: var(--primary-soft);
+      border-color: rgba(184, 59, 42, 0.35);
+    }
+
+    .variant-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .variant-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .sale-badge {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .variant-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .orig-price {
+      font-size: 12px;
+      color: #9A8F8A;
+      text-decoration: line-through;
+      margin-right: 4px;
+      font-weight: 500;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid #D9CEC3;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .qty-btn.is-plus {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .qty-btn.is-plus:hover {
+      background: var(--primary-dark);
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Checkout Card */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cart-summary-box {
+      background: #FAF7F3;
+      border: 1px solid var(--divider);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .cart-empty-tip {
+      color: var(--text-muted);
+      font-size: 14px;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .cart-item-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #E4DBD0;
+      font-size: 14px;
+    }
+
+    .cart-item-line:last-child {
+      border-bottom: none;
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px solid #DED2C5;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-field input {
+      width: 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .form-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184, 59, 42, 0.12);
+    }
+
+    .form-alert {
+      background: #FFF1EE;
+      border: 1px solid #F2B8AE;
+      color: #9A2B1D;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .form-alert.is-visible {
+      display: block;
+    }
+
+    .edit-hint {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #6B4710;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .edit-hint.is-visible {
+      display: block;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    th {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: #FAF7F3;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-card {
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #FCFBF9;
+    }
+
+    .order-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .order-buyer {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .paid-pill {
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .paid-pill.is-paid {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid #A8D4BA;
+    }
+
+    .paid-pill.is-unpaid {
+      background: var(--amber-soft);
+      color: #8A590C;
+      border: 1px solid var(--amber-border);
+    }
+
+    .order-items-text {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .order-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mini-btn.is-danger:hover {
+      background: #FFF0EE;
+      border-color: #D94E3E;
+      color: #B83B2A;
+    }
+
+    /* Floating Cart Bar */
+    .floating-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(680px, calc(100% - 28px));
+      background: #2E1A18;
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(28, 14, 12, 0.32);
+      z-index: 50;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .floating-bar.is-hidden {
+      transform: translate(-50%, 120px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .floating-info {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .floating-info span {
+      color: #FFD166;
+      font-size: 17px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .floating-cta {
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #2E1A18;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-wrap {
+        padding: 14px 14px 40px;
+      }
+      .hero {
+        padding: 18px 18px;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand-badge">🍜 紅牛刀削牛肉麵｜線上團購點單</span>
+        <span class="sync-pill" id="syncStatusPill">🟡 本機預覽模式</span>
+      </div>
+      <h1>紅牛刀削牛肉麵｜團購點單系統</h1>
+      <p class="hero-sub">整合「刀削麵系列」、「麻辣鍋」、「料理包系列」共 15 項商品，選好數量填寫名字即可送出，並自動產生廠商下單總表。</p>
+      <div class="source-links">
+        <a class="source-link" href="https://www.hnnoodle.com.tw/product_list?tid=53" target="_blank" rel="noopener">🍜 官網：刀削麵系列 ↗</a>
+        <a class="source-link" href="https://www.hnnoodle.com.tw/product_list?tid=58" target="_blank" rel="noopener">🍲 官網：麻辣鍋 ↗</a>
+        <a class="source-link" href="https://www.hnnoodle.com.tw/product_list?tid=54" target="_blank" rel="noopener">📦 官網：料理包系列 ↗</a>
+      </div>
+    </header>
+
+    <!-- Preview Notice -->
+    <div class="preview-banner" id="previewModeBanner">
+      <span>💡 目前為<strong>本機預覽模式</strong>（訂單暫存於此瀏覽器）。若要讓所有團員共用同一份即時訂單，請依《Google 試算表串接教學》填入 <code>API_URL</code>。</span>
+    </div>
+
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">參團人數</div>
+        <div class="kpi-val" id="kpiBuyers">0 人</div>
+        <div class="kpi-sub" id="kpiPaidCount">已付款 0 筆</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">總訂購件數</div>
+        <div class="kpi-val" id="kpiTotalQty">0 件</div>
+        <div class="kpi-sub">含所有系列規格</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">團購總金額</div>
+        <div class="kpi-val is-primary" id="kpiTotalAmount">$0</div>
+        <div class="kpi-sub">依目前所有訂單計算</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已收款金額</div>
+        <div class="kpi-val is-forest" id="kpiPaidAmount">$0</div>
+        <div class="kpi-sub" id="kpiUnpaidAmount">待收款 $0</div>
+      </div>
+    </section>
+
+    <!-- Main Tabs -->
+    <div class="main-tabs">
+      <button type="button" class="main-tab-btn is-active" data-tab="order">🛒 我要點單</button>
+      <button type="button" class="main-tab-btn" data-tab="summary">📊 團購總表 &amp; 統計</button>
+    </div>
+
+    <!-- Tab 1: Order -->
+    <section class="tab-panel" id="panelOrder">
+      <div class="toolbar">
+        <div class="cat-pills" id="catPills">
+          <button type="button" class="cat-pill is-active" data-cat="all">全部 (15)</button>
+          <button type="button" class="cat-pill" data-cat="noodle">🍜 刀削麵系列 (8)</button>
+          <button type="button" class="cat-pill" data-cat="hotpot">🍲 麻辣鍋 (1)</button>
+          <button type="button" class="cat-pill" data-cat="pack">📦 料理包系列 (6)</button>
+        </div>
+        <div class="toolbar-right">
+          <input type="text" class="search-input" id="searchInput" placeholder="搜尋品名或口味（如：紅燒、鴨血）" />
+          <button type="button" class="btn-ghost" id="clearCartBtn">清空目前選擇</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <!-- Checkout Section -->
+      <div class="section-card" id="checkoutSection">
+        <div class="section-title">
+          <span>📝 確認我的團購點單</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text-muted);" id="checkoutCountBadge">尚未選擇商品</span>
+        </div>
+
+        <div class="edit-hint" id="editHintBanner"></div>
+        <div class="form-alert" id="formErrorBox"></div>
+
+        <div class="cart-summary-box" id="cartSummaryBox">
+          <div class="cart-empty-tip">請先在上方商品列表點選「＋」加入想團購的品項。</div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="buyerNameInput">訂購人姓名 / 暱稱 *</label>
+            <input type="text" id="buyerNameInput" placeholder="例如：王小明 / 小美家" />
+          </div>
+          <div class="form-field">
+            <label for="buyerContactInput">聯絡方式 / LINE 名稱（選填）</label>
+            <input type="text" id="buyerContactInput" placeholder="方便團主對帳聯絡" />
+          </div>
+          <div class="form-field">
+            <label for="buyerNoteInput">備註（選填）</label>
+            <input type="text" id="buyerNoteInput" placeholder="例如：週五取貨、要分裝" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="submitOrderBtn">✅ 送出團購訂單</button>
+          <button type="button" class="btn-secondary" id="copyMyLineBtn">📋 複製我的 LINE 點單文字</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Summary -->
+    <section class="tab-panel is-hidden" id="panelSummary">
+      <!-- Aggregated for Vendor -->
+      <div class="section-card">
+        <div class="section-title">
+          <span>📦 品項彙整表（給團主向官網下單用）</span>
+          <div class="action-row">
+            <button type="button" class="btn-secondary" id="copyVendorBtn">📋 複製廠商下單清單</button>
+            <button type="button" class="btn-ghost" id="exportCsvBtn">📥 匯出 CSV</button>
+            <button type="button" class="btn-ghost" id="refreshBtn">🔄 重新整理</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>系列</th>
+                <th>品名</th>
+                <th>規格</th>
+                <th class="num">單價</th>
+                <th class="num">總數量</th>
+                <th class="num">小計金額</th>
+              </tr>
+            </thead>
+            <tbody id="vendorTableBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">目前尚無任何訂單</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Member Orders -->
+      <div class="section-card">
+        <div class="section-title">
+          <span>👥 團員訂單明細</span>
+          <button type="button" class="btn-secondary" id="copyAllLineBtn">📋 複製全團 LINE 接龍名單</button>
+        </div>
+        <div id="ordersListWrap">
+          <div style="text-align:center;color:var(--text-muted);padding:20px;">目前尚無團員送出訂單。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Cart Bar -->
+  <div class="floating-bar is-hidden" id="floatingBar">
+    <div class="floating-info">
+      已選 <span id="floatQty">0</span> 件｜小計 <span id="floatAmount">$0</span>
+    </div>
+    <button type="button" class="floating-cta" id="floatGoCheckoutBtn">前往填寫訂購人 ↓</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // =========================================================
+    // 1. 若要串接 Google 試算表多人即時同步，請將部署好的 Web App 網址貼在下方引號內
+    // =========================================================
+    const API_URL = "";
+    const STORAGE_KEY = "hnnoodle_groupbuy_v1";
+
+    // =========================================================
+    // 2. 紅牛刀削牛肉麵 完整商品目錄（3 系列、15 項商品、27 種規格）
+    // =========================================================
+    const CATALOG = [
+      // 刀削麵系列 (tid=53)
+      {
+        id: 289,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "刀削牛肉麵",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1755241578252.jpg",
+        url: "https://www.hnnoodle.com.tw/product_info?id=289&tid=53",
+        variants: [
+          { key: "289_紅燒", label: "紅燒", price: 90 },
+          { key: "289_麻辣", label: "麻辣", price: 90 }
+        ]
+      },
+      {
+        id: 290,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "刀削豬肉麵",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1755241688418.jpg",
+        url: "https://www.hnnoodle.com.tw/product_info?id=290&tid=53",
+        variants: [
+          { key: "290_紅燒", label: "紅燒", price: 90 },
+          { key: "290_麻辣", label: "麻辣", price: 90 }
+        ]
+      },
+      {
+        id: 291,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "刀削牛肉三寶麵",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1755241804571.jpg",
+        url: "https://www.hnnoodle.com.tw/product_info?id=291&tid=53",
+        variants: [
+          { key: "291_紅燒", label: "紅燒", price: 110 },
+          { key: "291_麻辣", label: "麻辣", price: 110 }
+        ]
+      },
+      {
+        id: 311,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "香辣麵",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1755243435590.jpg",
+        url: "https://www.hnnoodle.com.tw/product_info?id=311&tid=53",
+        variants: [
+          { key: "311_原味", label: "單一規格", price: 40 }
+        ]
+      },
+      {
+        id: 292,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "肉燥乾拌麵",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1755241476982.jpg",
+        url: "https://www.hnnoodle.com.tw/product_info?id=292&tid=53",
+        variants: [
+          { key: "292_原味", label: "單一規格", price: 40 }
+        ]
+      },
+      {
+        id: 310,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "椒麻牛肉乾拌麵",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1755243156912.jpg",
+        url: "https://www.hnnoodle.com.tw/product_info?id=310&tid=53",
+        variants: [
+          { key: "310_原味", label: "單一規格", price: 100 }
+        ]
+      },
+      {
+        id: 293,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "牛/豬肉湯麵(無肉)",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1792127622781.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=293&tid=53",
+        variants: [
+          { key: "293_牛肉", label: "牛肉", price: 50 },
+          { key: "293_豬肉", label: "豬肉", price: 50 }
+        ]
+      },
+      {
+        id: 287,
+        cat: "noodle",
+        catName: "刀削麵系列",
+        name: "素食牛肉麵",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1755241313343.jpg",
+        url: "https://www.hnnoodle.com.tw/product_info?id=287&tid=53",
+        variants: [
+          { key: "287_素食", label: "單一規格", price: 85 }
+        ]
+      },
+
+      // 麻辣鍋系列 (tid=58)
+      {
+        id: 320,
+        cat: "hotpot",
+        catName: "麻辣鍋",
+        name: "麻辣鴨血/麻辣豆腐",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1797222406817.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=320&tid=58",
+        variants: [
+          { key: "320_鴨血", label: "鴨血", price: 120 },
+          { key: "320_豆腐", label: "豆腐", price: 120 },
+          { key: "320_鴨血x2", label: "鴨血x1+鴨血x1(共2包)", price: 210, origPrice: 240, badge: "特價" },
+          { key: "320_豆腐x2", label: "豆腐x1+豆腐x1(共2包)", price: 210, origPrice: 240, badge: "特價" },
+          { key: "320_鴨血+豆腐", label: "鴨血x1+豆腐x1(共2包)", price: 210, origPrice: 240, badge: "特價" }
+        ]
+      },
+
+      // 料理包系列 (tid=54)
+      {
+        id: 294,
+        cat: "pack",
+        catName: "料理包系列",
+        name: "牛肉料理包",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1793083258941.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=294&tid=54",
+        variants: [
+          { key: "294_紅燒", label: "紅燒", price: 75 },
+          { key: "294_麻辣", label: "麻辣", price: 75 }
+        ]
+      },
+      {
+        id: 295,
+        cat: "pack",
+        catName: "料理包系列",
+        name: "豬肉料理包",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1793083207930.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=295&tid=54",
+        variants: [
+          { key: "295_紅燒", label: "紅燒", price: 75 },
+          { key: "295_麻辣", label: "麻辣", price: 75 }
+        ]
+      },
+      {
+        id: 296,
+        cat: "pack",
+        catName: "料理包系列",
+        name: "牛三寶料理包",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1793083194013.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=296&tid=54",
+        variants: [
+          { key: "296_紅燒", label: "紅燒", price: 95 },
+          { key: "296_麻辣", label: "麻辣", price: 95 }
+        ]
+      },
+      {
+        id: 309,
+        cat: "pack",
+        catName: "料理包系列",
+        name: "半筋半肉(牛肉)",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1793084949972.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=309&tid=54",
+        variants: [
+          { key: "309_牛肉", label: "單一規格", price: 220 }
+        ]
+      },
+      {
+        id: 299,
+        cat: "pack",
+        catName: "料理包系列",
+        name: "半筋半肉(豬肉)",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1793083807169.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=299&tid=54",
+        variants: [
+          { key: "299_豬肉", label: "單一規格", price: 220 }
+        ]
+      },
+      {
+        id: 297,
+        cat: "pack",
+        catName: "料理包系列",
+        name: "素食料理包",
+        img: "https://www.hnnoodle.com.tw/cms/upload/product/images/1793084654821.png",
+        url: "https://www.hnnoodle.com.tw/product_info?id=297&tid=54",
+        variants: [
+          { key: "297_素食", label: "單一規格", price: 70 }
+        ]
+      }
+    ];
+
+    const VARIANT_INDEX = new Map();
+    CATALOG.forEach((prod) => {
+      prod.variants.forEach((v) => {
+        VARIANT_INDEX.set(v.key, {
+          key: v.key,
+          productId: prod.id,
+          cat: prod.cat,
+          catName: prod.catName,
+          productName: prod.name,
+          label: v.label,
+          price: v.price
+        });
+      });
+    });
+
+    const state = {
+      activeTab: "order",
+      activeCat: "all",
+      search: "",
+      cart: {}, // { [variantKey]: qty }
+      orders: [],
+      editingBuyerKey: null
+    };
+
+    // =========================================================
+    // 3. 工具函式
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatMoney(n) {
+      return "$" + Number(n || 0).toLocaleString("zh-TW");
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${m}/${day} ${hh}:${mm}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("is-show"), 2600);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg || "已複製到剪貼簿");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg || "已複製到剪貼簿");
+      }
+    }
+
+    function isLiveMode() {
+      return Boolean(API_URL && API_URL.trim().startsWith("http"));
+    }
+
+    function updateModeUI() {
+      const live = isLiveMode();
+      const pill = document.getElementById("syncStatusPill");
+      const banner = document.getElementById("previewModeBanner");
+      if (live) {
+        pill.textContent = "🟢 Google 試算表即時同步中";
+        pill.classList.add("is-live");
+        banner.classList.add("is-hidden");
+      } else {
+        pill.textContent = "🟡 本機預覽模式";
+        pill.classList.remove("is-live");
+        banner.classList.remove("is-hidden");
+      }
+    }
+
+    // =========================================================
+    // 4. 資料存取（LocalStorage / Google Apps Script）
+    // =========================================================
+    function loadLocalOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalOrders(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    async function fetchOrders() {
+      if (!isLiveMode()) {
+        state.orders = loadLocalOrders();
+        renderAll();
+        return;
+      }
+      try {
+        const res = await fetch(API_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.orders)) {
+          state.orders = data.orders;
+          renderAll();
+        } else {
+          showToast("⚠️ 讀取試算表失敗：" + (data.error || "未知錯誤"));
+        }
+      } catch (err) {
+        showToast("⚠️ 無法連線試算表，請檢查網路或 API_URL");
+      }
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function upsertOrder(order) {
+      if (!isLiveMode()) {
+        const list = loadLocalOrders();
+        const key = order.buyer.trim().toLowerCase();
+        const idx = list.findIndex((o) => o.buyer.trim().toLowerCase() === key);
+        const existed = idx >= 0;
+        if (existed) {
+          order.paid = list[idx].paid;
+          list[idx] = order;
+        } else {
+          list.push(order);
+        }
+        saveLocalOrders(list);
+        state.orders = list;
+        return { existed };
+      }
+      const data = await apiPost({ action: "upsert", order });
+      if (!data.ok) throw new Error(data.error || "送出失敗");
+      await fetchOrders();
+      return { existed: data.mode === "updated" };
+    }
+
+    async function toggleOrderPaid(buyer) {
+      const target = state.orders.find((o) => o.buyer.toLowerCase() === buyer.toLowerCase());
+      if (!target) return;
+      const nextPaid = !target.paid;
+
+      if (!isLiveMode()) {
+        target.paid = nextPaid;
+        saveLocalOrders(state.orders);
+        renderAll();
+        showToast(nextPaid ? `✅ 已標記「${target.buyer}」為已付款` : `已改回「${target.buyer}」未付款`);
+        return;
+      }
+
+      try {
+        const data = await apiPost({ action: "togglePaid", buyer: target.buyer, paid: nextPaid });
+        if (!data.ok) throw new Error(data.error || "更新失敗");
+        await fetchOrders();
+        showToast(nextPaid ? `✅ 已標記「${target.buyer}」為已付款` : `已改回「${target.buyer}」未付款`);
+      } catch (err) {
+        showToast("⚠️ " + err.message);
+      }
+    }
+
+    async function deleteOrder(buyer) {
+      if (!confirm(`確定要刪除「${buyer}」的團購訂單嗎？`)) return;
+      if (!isLiveMode()) {
+        state.orders = state.orders.filter((o) => o.buyer.toLowerCase() !== buyer.toLowerCase());
+        saveLocalOrders(state.orders);
+        renderAll();
+        showToast(`🗑️ 已刪除「${buyer}」的訂單`);
+        return;
+      }
+      try {
+        const data = await apiPost({ action: "delete", buyer });
+        if (!data.ok) throw new Error(data.error || "刪除失敗");
+        await fetchOrders();
+        showToast(`🗑️ 已刪除「${buyer}」的訂單`);
+      } catch (err) {
+        showToast("⚠️ " + err.message);
+      }
+    }
+
+    // =========================================================
+    // 5. 購物車與計算邏輯
+    // =========================================================
+    function getCartItems() {
+      const items = [];
+      Object.entries(state.cart).forEach(([key, qty]) => {
+        if (qty > 0 && VARIANT_INDEX.has(key)) {
+          const info = VARIANT_INDEX.get(key);
+          items.push({
+            ...info,
+            qty,
+            subtotal: info.price * qty
+          });
+        }
+      });
+      return items;
+    }
+
+    function getCartTotals() {
+      const items = getCartItems();
+      const totalQty = items.reduce((s, i) => s + i.qty, 0);
+      const totalAmount = items.reduce((s, i) => s + i.subtotal, 0);
+      return { items, totalQty, totalAmount };
+    }
+
+    function adjustQty(variantKey, delta) {
+      const curr = state.cart[variantKey] || 0;
+      const next = Math.max(0, curr + delta);
+      if (next === 0) {
+        delete state.cart[variantKey];
+      } else {
+        state.cart[variantKey] = next;
+      }
+      renderProducts();
+      renderCheckoutSummary();
+    }
+
+    // =========================================================
+    // 6. 畫面渲染
+    // =========================================================
+    function renderKPIs() {
+      const buyers = state.orders.length;
+      const paidOrders = state.orders.filter((o) => o.paid);
+      const totalQty = state.orders.reduce((s, o) => s + Number(o.totalQty || 0), 0);
+      const totalAmount = state.orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+      const paidAmount = paidOrders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+      const unpaidAmount = Math.max(0, totalAmount - paidAmount);
+
+      document.getElementById("kpiBuyers").textContent = `${buyers} 人`;
+      document.getElementById("kpiPaidCount").textContent = `已付款 ${paidOrders.length} 筆`;
+      document.getElementById("kpiTotalQty").textContent = `${totalQty} 件`;
+      document.getElementById("kpiTotalAmount").textContent = formatMoney(totalAmount);
+      document.getElementById("kpiPaidAmount").textContent = formatMoney(paidAmount);
+      document.getElementById("kpiUnpaidAmount").textContent = `待收款 ${formatMoney(unpaidAmount)}`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const kw = state.search.trim().toLowerCase();
+
+      const filtered = CATALOG.filter((p) => {
+        if (state.activeCat !== "all" && p.cat !== state.activeCat) return false;
+        if (!kw) return true;
+        const inTitle = p.name.toLowerCase().includes(kw) || p.catName.toLowerCase().includes(kw);
+        const inVariant = p.variants.some((v) => v.label.toLowerCase().includes(kw));
+        return inTitle || inVariant;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-muted);background:var(--card-bg);border-radius:16px;border:1px solid var(--border-soft);">找不到符合「${escapeHtml(state.search)}」的商品。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((prod) => {
+        const prodQty = prod.variants.reduce((s, v) => s + (state.cart[v.key] || 0), 0);
+        const variantsHtml = prod.variants.map((v) => {
+          const q = state.cart[v.key] || 0;
+          return `
+            <div class="variant-row${q > 0 ? " is-selected" : ""}">
+              <div class="variant-info">
+                <div class="variant-name">
+                  <span>${escapeHtml(v.label)}</span>
+                  ${v.badge ? `<span class="sale-badge">${escapeHtml(v.badge)}</span>` : ""}
+                </div>
+                <div class="variant-price">
+                  ${v.origPrice ? `<span class="orig-price">${formatMoney(v.origPrice)}</span>` : ""}
+                  ${formatMoney(v.price)}
+                </div>
+              </div>
+              <div class="qty-ctrl">
+                <button type="button" class="qty-btn" data-act="minus" data-key="${escapeHtml(v.key)}" aria-label="減少數量">−</button>
+                <span class="qty-val">${q}</span>
+                <button type="button" class="qty-btn is-plus" data-act="plus" data-key="${escapeHtml(v.key)}" aria-label="增加數量">＋</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="product-card${prodQty > 0 ? " has-qty" : ""}">
+            <div class="product-img-wrap">
+              <img src="${escapeHtml(prod.img)}" alt="${escapeHtml(prod.name)}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')" />
+              <div class="img-fallback">
+                <span style="font-size:28px;">🍜</span>
+                <span>${escapeHtml(prod.name)}</span>
+              </div>
+              <span class="cat-tag">${escapeHtml(prod.catName)}</span>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">${escapeHtml(prod.name)}</h3>
+                <a class="ext-link" href="${escapeHtml(prod.url)}" target="_blank" rel="noopener">官網 ↗</a>
+              </div>
+              <div class="variants-list">${variantsHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCheckoutSummary() {
+      const { items, totalQty, totalAmount } = getCartTotals();
+      const box = document.getElementById("cartSummaryBox");
+      const badge = document.getElementById("checkoutCountBadge");
+      const floatBar = document.getElementById("floatingBar");
+
+      document.getElementById("floatQty").textContent = totalQty;
+      document.getElementById("floatAmount").textContent = formatMoney(totalAmount);
+      floatBar.classList.toggle("is-hidden", totalQty === 0 || state.activeTab !== "order");
+
+      if (items.length === 0) {
+        badge.textContent = "尚未選擇商品";
+        box.innerHTML = `<div class="cart-empty-tip">請先在上方商品列表點選「＋」加入想團購的品項。</div>`;
+        return;
+      }
+
+      badge.textContent = `已選 ${totalQty} 件｜小計 ${formatMoney(totalAmount)}`;
+      const linesHtml = items.map((item) => {
+        const specText = item.label === "單一規格" ? "" : `（${item.label}）`;
+        return `
+          <div class="cart-item-line">
+            <span><strong>${escapeHtml(item.productName)}</strong>${escapeHtml(specText)} × ${item.qty}</span>
+            <strong>${formatMoney(item.subtotal)}</strong>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        ${linesHtml}
+        <div class="cart-total-row">
+          <span>合計（${totalQty} 件）</span>
+          <span style="color:var(--primary);font-size:19px;">${formatMoney(totalAmount)}</span>
+        </div>
+      `;
+    }
+
+    function buildVendorAggregation() {
+      const map = new Map();
+      state.orders.forEach((order) => {
+        (order.items || []).forEach((it) => {
+          const info = VARIANT_INDEX.get(it.key);
+          const qty = Number(it.qty || 0);
+          if (qty <= 0) return;
+          const unitPrice = info ? info.price : Number(it.price || 0);
+          const prev = map.get(it.key) || {
+            key: it.key,
+            catName: info ? info.catName : (it.catName || ""),
+            productName: info ? info.productName : (it.productName || it.key),
+            label: info ? info.label : (it.label || ""),
+            price: unitPrice,
+            qty: 0,
+            subtotal: 0
+          };
+          prev.qty += qty;
+          prev.subtotal = prev.qty * prev.price;
+          map.set(it.key, prev);
+        });
+      });
+
+      // 依 CATALOG 順序排列
+      const ordered = [];
+      CATALOG.forEach((prod) => {
+        prod.variants.forEach((v) => {
+          if (map.has(v.key)) ordered.push(map.get(v.key));
+        });
+      });
+      return ordered;
+    }
+
+    function renderSummaryTab() {
+      const rows = buildVendorAggregation();
+      const tbody = document.getElementById("vendorTableBody");
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">目前尚無任何訂單</td></tr>`;
+      } else {
+        let sumQty = 0;
+        let sumAmt = 0;
+        const bodyRows = rows.map((r) => {
+          sumQty += r.qty;
+          sumAmt += r.subtotal;
+          return `
+            <tr>
+              <td>${escapeHtml(r.catName)}</td>
+              <td><strong>${escapeHtml(r.productName)}</strong></td>
+              <td>${escapeHtml(r.label)}</td>
+              <td class="num">${formatMoney(r.price)}</td>
+              <td class="num"><strong>${r.qty}</strong></td>
+              <td class="num"><strong>${formatMoney(r.subtotal)}</strong></td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.innerHTML = bodyRows + `
+          <tr style="background:#FAF7F3;font-weight:800;">
+            <td colspan="4" class="num">總計</td>
+            <td class="num">${sumQty} 件</td>
+            <td class="num" style="color:var(--primary);font-size:16px;">${formatMoney(sumAmt)}</td>
+          </tr>
+        `;
+      }
+
+      const ordersWrap = document.getElementById("ordersListWrap");
+      if (state.orders.length === 0) {
+        ordersWrap.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:20px;">目前尚無團員送出訂單。</div>`;
+        return;
+      }
+
+      ordersWrap.innerHTML = state.orders.map((o) => {
+        const itemsText = (o.items || []).map((it) => {
+          const spec = it.label && it.label !== "單一規格" ? `(${it.label})` : "";
+          return `${it.productName}${spec} × ${it.qty}`;
+        }).join("、");
+
+        return `
+          <div class="order-card">
+            <div class="order-card-head">
+              <div class="order-buyer">
+                <span>${escapeHtml(o.buyer)}</span>
+                ${o.contact ? `<span class="order-meta">(${escapeHtml(o.contact)})</span>` : ""}
+              </div>
+              <button type="button" class="paid-pill ${o.paid ? "is-paid" : "is-unpaid"}" data-paid-buyer="${escapeHtml(o.buyer)}">
+                ${o.paid ? "✅ 已付款" : "⏳ 未付款"}
+              </button>
+            </div>
+            <div class="order-items-text">${escapeHtml(itemsText)}</div>
+            <div class="order-card-foot">
+              <div>
+                <strong>${o.totalQty} 件｜${formatMoney(o.totalAmount)}</strong>
+                ${o.note ? ` · 備註：${escapeHtml(o.note)}` : ""}
+                ${o.updatedAt ? ` · ${escapeHtml(formatTime(o.updatedAt))}` : ""}
+              </div>
+              <div class="mini-actions">
+                <button type="button" class="mini-btn" data-edit-buyer="${escapeHtml(o.buyer)}">✏️ 編輯</button>
+                <button type="button" class="mini-btn is-danger" data-del-buyer="${escapeHtml(o.buyer)}">🗑️ 刪除</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderProducts();
+      renderCheckoutSummary();
+      renderSummaryTab();
+    }
+
+    // =========================================================
+    // 7. 互動事件與操作
+    // =========================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".main-tab-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.tab === tab);
+      });
+      document.getElementById("panelOrder").classList.toggle("is-hidden", tab !== "order");
+      document.getElementById("panelSummary").classList.toggle("is-hidden", tab !== "summary");
+      renderCheckoutSummary();
+    }
+
+    function hideError() {
+      document.getElementById("formErrorBox").classList.remove("is-visible");
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("formErrorBox");
+      box.textContent = msg;
+      box.classList.add("is-visible");
+    }
+
+    function loadBuyerIntoForm(buyerName) {
+      const found = state.orders.find((o) => o.buyer.toLowerCase() === buyerName.toLowerCase());
+      if (!found) return;
+      state.cart = {};
+      (found.items || []).forEach((it) => {
+        if (it.qty > 0) state.cart[it.key] = it.qty;
+      });
+      document.getElementById("buyerNameInput").value = found.buyer;
+      document.getElementById("buyerContactInput").value = found.contact || "";
+      document.getElementById("buyerNoteInput").value = found.note || "";
+      state.editingBuyerKey = found.buyer;
+      const hint = document.getElementById("editHintBanner");
+      hint.textContent = `✏️ 正在編輯「${found.buyer}」的訂單，修改後按送出即可覆蓋更新。`;
+      hint.classList.add("is-visible");
+      document.getElementById("submitOrderBtn").textContent = "✏️ 更新團購訂單";
+      switchTab("order");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetFormMode() {
+      state.editingBuyerKey = null;
+      document.getElementById("editHintBanner").classList.remove("is-visible");
+      document.getElementById("submitOrderBtn").textContent = "✅ 送出團購訂單";
+    }
+
+    // Event bindings
+    document.querySelectorAll(".main-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("catPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      state.activeCat = btn.dataset.cat;
+      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderProducts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      state.cart = {};
+      resetFormMode();
+      renderProducts();
+      renderCheckoutSummary();
+      showToast("已清空目前選擇");
+    });
+
+    document.getElementById("productGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".qty-btn");
+      if (!btn) return;
+      hideError();
+      const key = btn.dataset.key;
+      const delta = btn.dataset.act === "plus" ? 1 : -1;
+      adjustQty(key, delta);
+    });
+
+    document.getElementById("floatGoCheckoutBtn").addEventListener("click", () => {
+      document.getElementById("checkoutSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("submitOrderBtn").addEventListener("click", async () => {
+      hideError();
+      const buyer = document.getElementById("buyerNameInput").value.trim();
+      const contact = document.getElementById("buyerContactInput").value.trim();
+      const note = document.getElementById("buyerNoteInput").value.trim();
+      const { items, totalQty, totalAmount } = getCartTotals();
+
+      if (items.length === 0) {
+        showError("請至少選擇 1 件商品再送出訂單。");
+        return;
+      }
+      if (!buyer) {
+        showError("請填寫「訂購人姓名 / 暱稱」。");
+        document.getElementById("buyerNameInput").focus();
+        return;
+      }
+
+      const order = {
+        buyer,
+        contact,
+        note,
+        items: items.map((i) => ({
+          key: i.key,
+          catName: i.catName,
+          productName: i.productName,
+          label: i.label,
+          price: i.price,
+          qty: i.qty,
+          subtotal: i.subtotal
+        })),
+        totalQty,
+        totalAmount,
+        paid: false,
+        updatedAt: new Date().toISOString()
+      };
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      try {
+        const res = await upsertOrder(order);
+        state.cart = {};
+        document.getElementById("buyerNameInput").value = "";
+        document.getElementById("buyerContactInput").value = "";
+        document.getElementById("buyerNoteInput").value = "";
+        resetFormMode();
+        renderAll();
+        showToast(res.existed ? `✏️ 已更新「${buyer}」的團購訂單` : `✅ 已送出「${buyer}」的團購訂單！`);
+        switchTab("summary");
+      } catch (err) {
+        showError("送出失敗：" + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("copyMyLineBtn").addEventListener("click", () => {
+      const buyer = document.getElementById("buyerNameInput").value.trim() || "（未填姓名）";
+      const note = document.getElementById("buyerNoteInput").value.trim();
+      const { items, totalQty, totalAmount } = getCartTotals();
+      if (items.length === 0) {
+        showToast("請先選擇商品再複製點單文字");
+        return;
+      }
+      const lines = [
+        `🍜 紅牛刀削牛肉麵團購｜${buyer}`,
+        ...items.map((i) => {
+          const spec = i.label === "單一規格" ? "" : `(${i.label})`;
+          return `• ${i.productName}${spec} × ${i.qty} = ${formatMoney(i.subtotal)}`;
+        }),
+        `合計：${totalQty} 件｜${formatMoney(totalAmount)}`
+      ];
+      if (note) lines.push(`備註：${note}`);
+      copyText(lines.join("\n"), "📋 已複製我的 LINE 點單文字！");
+    });
+
+    document.getElementById("copyVendorBtn").addEventListener("click", () => {
+      const rows = buildVendorAggregation();
+      if (rows.length === 0) {
+        showToast("目前沒有訂單可複製");
+        return;
+      }
+      let sumQty = 0;
+      let sumAmt = 0;
+      const lines = ["📦 紅牛刀削牛肉麵｜廠商下單彙整清單", "--------------------------------"];
+      rows.forEach((r) => {
+        sumQty += r.qty;
+        sumAmt += r.subtotal;
+        const spec = r.label === "單一規格" ? "" : ` [${r.label}]`;
+        lines.push(`${r.productName}${spec} × ${r.qty}（單價 ${formatMoney(r.price)}，小計 ${formatMoney(r.subtotal)}）`);
+      });
+      lines.push("--------------------------------");
+      lines.push(`總計：${sumQty} 件｜總金額 ${formatMoney(sumAmt)}`);
+      copyText(lines.join("\n"), "📋 已複製廠商下單清單！");
+    });
+
+    document.getElementById("copyAllLineBtn").addEventListener("click", () => {
+      if (state.orders.length === 0) {
+        showToast("目前沒有團員訂單");
+        return;
+      }
+      const totalQty = state.orders.reduce((s, o) => s + Number(o.totalQty || 0), 0);
+      const totalAmt = state.orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+      const lines = [`🍜 紅牛刀削牛肉麵團購接龍（共 ${state.orders.length} 人 / ${totalQty} 件 / ${formatMoney(totalAmt)}）`, ""];
+      state.orders.forEach((o, idx) => {
+        const itemsTxt = (o.items || []).map((i) => `${i.productName}${i.label && i.label !== "單一規格" ? `(${i.label})` : ""}×${i.qty}`).join("、");
+        const status = o.paid ? "✅已付" : "⏳未付";
+        lines.push(`${idx + 1}. ${o.buyer}（${status}）：${itemsTxt}｜${formatMoney(o.totalAmount)}`);
+      });
+      copyText(lines.join("\n"), "📋 已複製全團 LINE 接龍名單！");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = buildVendorAggregation();
+      if (rows.length === 0) {
+        showToast("目前沒有訂單可匯出");
+        return;
+      }
+      const csvLines = ["\uFEFF系列,品名,規格,單價,總數量,小計金額"];
+      rows.forEach((r) => {
+        csvLines.push(`"${r.catName}","${r.productName}","${r.label}",${r.price},${r.qty},${r.subtotal}`);
+      });
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "紅牛刀削牛肉麵_團購品項彙整.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📥 已下載 CSV 彙整表");
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      fetchOrders();
+      showToast("🔄 已更新最新訂單");
+    });
+
+    document.getElementById("ordersListWrap").addEventListener("click", (e) => {
+      const paidBtn = e.target.closest("[data-paid-buyer]");
+      if (paidBtn) {
+        toggleOrderPaid(paidBtn.dataset.paidBuyer);
+        return;
+      }
+      const editBtn = e.target.closest("[data-edit-buyer]");
+      if (editBtn) {
+        loadBuyerIntoForm(editBtn.dataset.editBuyer);
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-buyer]");
+      if (delBtn) {
+        deleteOrder(delBtn.dataset.delBuyer);
+      }
+    });
+
+    // Init
+    updateModeUI();
+    fetchOrders();
+  </script>
+</body>
+</html>
