@@ -917,6 +917,73 @@
       transform: translateY(0);
     }
 
+    .is-hidden {
+      display: none !important;
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #F4EAE6;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .admin-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .admin-btn.is-active {
+      background: rgba(255, 209, 102, 0.24);
+      border-color: rgba(255, 209, 102, 0.65);
+      color: #FFE49E;
+    }
+
+    .order-success-card {
+      background: var(--forest-soft);
+      border: 1.5px solid #9CCCB0;
+      border-radius: 16px;
+      padding: 20px;
+      color: #1F4A36;
+    }
+
+    .order-success-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .order-success-meta {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #2E5F47;
+    }
+
+    .order-success-items {
+      background: #FFFFFF;
+      border: 1px solid #CFE3D7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
     @media (max-width: 920px) {
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -951,7 +1018,10 @@
     <header class="hero">
       <div class="hero-top">
         <span class="brand-badge">🍜 紅牛刀削牛肉麵｜線上團購點單</span>
-        <span class="sync-pill" id="syncStatusPill">🟡 本機預覽模式</span>
+        <div class="hero-right">
+          <span class="sync-pill" id="syncStatusPill">🟡 本機預覽模式</span>
+          <button type="button" class="admin-btn" id="adminToggleBtn">🔒 團主後台</button>
+        </div>
       </div>
       <h1>紅牛刀削牛肉麵｜團購點單系統</h1>
       <p class="hero-sub">整合「刀削麵系列」、「麻辣鍋」、「料理包系列」共 15 項商品，選好數量填寫名字即可送出，並自動產生廠商下單總表。</p>
@@ -967,8 +1037,8 @@
       <span>💡 目前為<strong>本機預覽模式</strong>（訂單暫存於此瀏覽器）。若要讓所有團員共用同一份即時訂單，請依《Google 試算表串接教學》填入 <code>API_URL</code>。</span>
     </div>
 
-    <!-- KPIs -->
-    <section class="kpi-grid">
+    <!-- KPIs (僅團主模式顯示) -->
+    <section class="kpi-grid is-hidden" id="kpiGrid">
       <div class="kpi-card">
         <div class="kpi-label">參團人數</div>
         <div class="kpi-val" id="kpiBuyers">0 人</div>
@@ -991,8 +1061,8 @@
       </div>
     </section>
 
-    <!-- Main Tabs -->
-    <div class="main-tabs">
+    <!-- Main Tabs (僅團主模式顯示) -->
+    <div class="main-tabs is-hidden" id="mainTabs">
       <button type="button" class="main-tab-btn is-active" data-tab="order">🛒 我要點單</button>
       <button type="button" class="main-tab-btn" data-tab="summary">📊 團購總表 &amp; 統計</button>
     </div>
@@ -1016,36 +1086,49 @@
 
       <!-- Checkout Section -->
       <div class="section-card" id="checkoutSection">
-        <div class="section-title">
-          <span>📝 確認我的團購點單</span>
-          <span style="font-size:13px;font-weight:600;color:var(--text-muted);" id="checkoutCountBadge">尚未選擇商品</span>
+        <div id="orderFormBody">
+          <div class="section-title">
+            <span>📝 確認我的團購點單</span>
+            <span style="font-size:13px;font-weight:600;color:var(--text-muted);" id="checkoutCountBadge">尚未選擇商品</span>
+          </div>
+
+          <div class="edit-hint" id="editHintBanner"></div>
+          <div class="form-alert" id="formErrorBox"></div>
+
+          <div class="cart-summary-box" id="cartSummaryBox">
+            <div class="cart-empty-tip">請先在上方商品列表點選「＋」加入想團購的品項。</div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="buyerNameInput">訂購人姓名 / 暱稱 *</label>
+              <input type="text" id="buyerNameInput" placeholder="例如：王小明 / 小美家" />
+            </div>
+            <div class="form-field">
+              <label for="buyerContactInput">聯絡方式 / LINE 名稱（選填）</label>
+              <input type="text" id="buyerContactInput" placeholder="方便團主對帳聯絡" />
+            </div>
+            <div class="form-field">
+              <label for="buyerNoteInput">備註（選填）</label>
+              <input type="text" id="buyerNoteInput" placeholder="例如：週五取貨、要分裝" />
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="submitOrderBtn">✅ 送出團購訂單</button>
+            <button type="button" class="btn-secondary" id="copyMyLineBtn">📋 複製我的 LINE 點單文字</button>
+          </div>
         </div>
 
-        <div class="edit-hint" id="editHintBanner"></div>
-        <div class="form-alert" id="formErrorBox"></div>
-
-        <div class="cart-summary-box" id="cartSummaryBox">
-          <div class="cart-empty-tip">請先在上方商品列表點選「＋」加入想團購的品項。</div>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="buyerNameInput">訂購人姓名 / 暱稱 *</label>
-            <input type="text" id="buyerNameInput" placeholder="例如：王小明 / 小美家" />
+        <div class="order-success-card is-hidden" id="orderSuccessCard">
+          <div class="order-success-title">✅ 訂單已送出成功！</div>
+          <div class="order-success-meta" id="successOrderMeta"></div>
+          <div class="order-success-items" id="successOrderItems"></div>
+          <div class="action-row">
+            <button type="button" class="btn-secondary" id="copySuccessLineBtn">📋 複製我的 LINE 點單文字</button>
+            <button type="button" class="btn-ghost" id="newOrderBtn">＋ 再填寫一筆訂單</button>
           </div>
-          <div class="form-field">
-            <label for="buyerContactInput">聯絡方式 / LINE 名稱（選填）</label>
-            <input type="text" id="buyerContactInput" placeholder="方便團主對帳聯絡" />
-          </div>
-          <div class="form-field">
-            <label for="buyerNoteInput">備註（選填）</label>
-            <input type="text" id="buyerNoteInput" placeholder="例如：週五取貨、要分裝" />
-          </div>
-        </div>
-
-        <div class="action-row">
-          <button type="button" class="btn-primary" id="submitOrderBtn">✅ 送出團購訂單</button>
-          <button type="button" class="btn-secondary" id="copyMyLineBtn">📋 複製我的 LINE 點單文字</button>
+          <div style="margin-top:12px;font-size:12.5px;color:#356850;">🔒 為保護團員隱私，所有訂單明細僅團主可見。</div>
         </div>
       </div>
     </section>
@@ -1111,6 +1194,7 @@
     // =========================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbyEl_yYxuBCk0I7hx2D5Lxh9s6AEonnxJjgBkLhMr4Dqc5oWtBRA5fB7BzZO7myRY_cqg/exec";
     const STORAGE_KEY = "hnnoodle_groupbuy_v1";
+    const ADMIN_SESSION_KEY = "hnnoodle_admin_key_v1";
 
     // =========================================================
     // 2. 紅牛刀削牛肉麵 完整商品目錄（3 系列、15 項商品、27 種規格）
@@ -1320,7 +1404,10 @@
       search: "",
       cart: {}, // { [variantKey]: qty }
       orders: [],
-      editingBuyerKey: null
+      editingBuyerKey: null,
+      isAdmin: false,
+      adminKey: "",
+      lastSubmittedOrder: null
     };
 
     // =========================================================
@@ -1412,23 +1499,82 @@
     }
 
     async function fetchOrders() {
+      if (!state.isAdmin) {
+        state.orders = [];
+        return;
+      }
       if (!isLiveMode()) {
         state.orders = loadLocalOrders();
         renderAll();
         return;
       }
       try {
-        const res = await fetch(API_URL + "?t=" + Date.now());
+        const res = await fetch(API_URL + "?key=" + encodeURIComponent(state.adminKey) + "&t=" + Date.now());
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.orders)) {
           state.orders = data.orders;
           renderAll();
         } else {
-          showToast("⚠️ 讀取試算表失敗：" + (data.error || "未知錯誤"));
+          showToast("⚠️ 讀取試算表失敗：" + (data.error || "權限不足"));
         }
       } catch (err) {
         showToast("⚠️ 無法連線試算表，請檢查網路或 API_URL");
       }
+    }
+
+    function updateAdminUI() {
+      document.getElementById("kpiGrid").classList.toggle("is-hidden", !state.isAdmin);
+      document.getElementById("mainTabs").classList.toggle("is-hidden", !state.isAdmin);
+      const btn = document.getElementById("adminToggleBtn");
+      btn.textContent = state.isAdmin ? "🔓 退出團主模式" : "🔒 團主後台";
+      btn.classList.toggle("is-active", state.isAdmin);
+      if (!state.isAdmin) {
+        switchTab("order");
+      }
+    }
+
+    async function verifyAndEnterAdmin(key, silent = false) {
+      const trimmed = String(key || "").trim();
+      if (!trimmed) return false;
+
+      if (!isLiveMode()) {
+        state.isAdmin = true;
+        state.adminKey = trimmed;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, trimmed);
+        updateAdminUI();
+        await fetchOrders();
+        if (!silent) showToast("🔓 已進入團主後台（本機預覽模式）");
+        return true;
+      }
+
+      try {
+        const res = await fetch(API_URL + "?key=" + encodeURIComponent(trimmed) + "&t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.orders)) {
+          state.isAdmin = true;
+          state.adminKey = trimmed;
+          state.orders = data.orders;
+          sessionStorage.setItem(ADMIN_SESSION_KEY, trimmed);
+          updateAdminUI();
+          renderAll();
+          if (!silent) showToast("🔓 已進入團主後台！");
+          return true;
+        }
+        if (!silent) showToast("❌ 密碼錯誤，無法進入團主後台");
+        return false;
+      } catch (err) {
+        if (!silent) showToast("⚠️ 驗證失敗，請檢查網路連線");
+        return false;
+      }
+    }
+
+    function exitAdminMode() {
+      state.isAdmin = false;
+      state.adminKey = "";
+      state.orders = [];
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      updateAdminUI();
+      showToast("已退出團主模式");
     }
 
     async function apiPost(payload) {
@@ -1453,16 +1599,17 @@
           list.push(order);
         }
         saveLocalOrders(list);
-        state.orders = list;
+        if (state.isAdmin) state.orders = list;
         return { existed };
       }
       const data = await apiPost({ action: "upsert", order });
       if (!data.ok) throw new Error(data.error || "送出失敗");
-      await fetchOrders();
+      if (state.isAdmin) await fetchOrders();
       return { existed: data.mode === "updated" };
     }
 
     async function toggleOrderPaid(buyer) {
+      if (!state.isAdmin) return;
       const target = state.orders.find((o) => o.buyer.toLowerCase() === buyer.toLowerCase());
       if (!target) return;
       const nextPaid = !target.paid;
@@ -1476,7 +1623,7 @@
       }
 
       try {
-        const data = await apiPost({ action: "togglePaid", buyer: target.buyer, paid: nextPaid });
+        const data = await apiPost({ action: "togglePaid", key: state.adminKey, buyer: target.buyer, paid: nextPaid });
         if (!data.ok) throw new Error(data.error || "更新失敗");
         await fetchOrders();
         showToast(nextPaid ? `✅ 已標記「${target.buyer}」為已付款` : `已改回「${target.buyer}」未付款`);
@@ -1486,6 +1633,7 @@
     }
 
     async function deleteOrder(buyer) {
+      if (!state.isAdmin) return;
       if (!confirm(`確定要刪除「${buyer}」的團購訂單嗎？`)) return;
       if (!isLiveMode()) {
         state.orders = state.orders.filter((o) => o.buyer.toLowerCase() !== buyer.toLowerCase());
@@ -1495,7 +1643,7 @@
         return;
       }
       try {
-        const data = await apiPost({ action: "delete", buyer });
+        const data = await apiPost({ action: "delete", key: state.adminKey, buyer });
         if (!data.ok) throw new Error(data.error || "刪除失敗");
         await fetchOrders();
         showToast(`🗑️ 已刪除「${buyer}」的訂單`);
@@ -1901,18 +2049,67 @@
       btn.disabled = true;
       try {
         const res = await upsertOrder(order);
+        state.lastSubmittedOrder = order;
         state.cart = {};
         document.getElementById("buyerNameInput").value = "";
         document.getElementById("buyerContactInput").value = "";
         document.getElementById("buyerNoteInput").value = "";
         resetFormMode();
         renderAll();
-        showToast(res.existed ? `✏️ 已更新「${buyer}」的團購訂單` : `✅ 已送出「${buyer}」的團購訂單！`);
-        switchTab("summary");
+        if (state.isAdmin) {
+          showToast(res.existed ? `✏️ 已更新「${buyer}」的團購訂單` : `✅ 已送出「${buyer}」的團購訂單！`);
+          switchTab("summary");
+        } else {
+          showOrderSuccessCard(order);
+          showToast("✅ 訂單已送出！");
+        }
       } catch (err) {
         showError("送出失敗：" + err.message);
       } finally {
         btn.disabled = false;
+      }
+    });
+
+    function showOrderSuccessCard(order) {
+      document.getElementById("orderFormBody").classList.add("is-hidden");
+      const card = document.getElementById("orderSuccessCard");
+      card.classList.remove("is-hidden");
+      document.getElementById("successOrderMeta").textContent = `訂購人：${order.buyer}｜合計 ${order.totalQty} 件｜總金額 ${formatMoney(order.totalAmount)}`;
+      document.getElementById("successOrderItems").innerHTML = order.items.map((i) => {
+        const spec = i.label === "單一規格" ? "" : `（${i.label}）`;
+        return `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #E5EFE8;"><span>${escapeHtml(i.productName)}${escapeHtml(spec)} × ${i.qty}</span><strong>${formatMoney(i.subtotal)}</strong></div>`;
+      }).join("");
+    }
+
+    document.getElementById("copySuccessLineBtn").addEventListener("click", () => {
+      const o = state.lastSubmittedOrder;
+      if (!o) return;
+      const lines = [
+        `🍜 紅牛刀削牛肉麵團購｜${o.buyer}`,
+        ...o.items.map((i) => {
+          const spec = i.label === "單一規格" ? "" : `(${i.label})`;
+          return `• ${i.productName}${spec} × ${i.qty} = ${formatMoney(i.subtotal)}`;
+        }),
+        `合計：${o.totalQty} 件｜${formatMoney(o.totalAmount)}`
+      ];
+      if (o.note) lines.push(`備註：${o.note}`);
+      copyText(lines.join("\n"), "📋 已複製我的 LINE 點單文字！");
+    });
+
+    document.getElementById("newOrderBtn").addEventListener("click", () => {
+      document.getElementById("orderSuccessCard").classList.add("is-hidden");
+      document.getElementById("orderFormBody").classList.remove("is-hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("adminToggleBtn").addEventListener("click", async () => {
+      if (state.isAdmin) {
+        exitAdminMode();
+        return;
+      }
+      const key = prompt("請輸入團主管理密碼：");
+      if (key !== null) {
+        await verifyAndEnterAdmin(key, false);
       }
     });
 
@@ -2016,7 +2213,31 @@
 
     // Init
     updateModeUI();
-    fetchOrders();
+    updateAdminUI();
+    renderProducts();
+    renderCheckoutSummary();
+
+    (async function initAdmin() {
+      const params = new URLSearchParams(window.location.search);
+      const urlKey = params.get("admin");
+      if (urlKey) {
+        const ok = await verifyAndEnterAdmin(urlKey, true);
+        if (ok) {
+          params.delete("admin");
+          const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+          window.history.replaceState({}, "", cleanUrl);
+          switchTab("summary");
+          showToast("🔓 已自動進入團主後台！");
+        } else {
+          showToast("❌ 團主連結密碼無效");
+        }
+        return;
+      }
+      const savedKey = sessionStorage.getItem(ADMIN_SESSION_KEY);
+      if (savedKey) {
+        await verifyAndEnterAdmin(savedKey, true);
+      }
+    })();
   </script>
 </body>
 </html>
